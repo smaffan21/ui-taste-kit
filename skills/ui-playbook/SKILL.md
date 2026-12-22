@@ -49,7 +49,7 @@ Never design from imagination. Build `design/references/` from 10 to 40 real, we
 
 ## Step 3: direction
 
-In DESIGN.md (template: `templates/DESIGN.md`), write the direction in one or two sentences plus the signatures. Choose type with `references/fonts.md` (the faces people now read as AI-made, and good alternatives). When the brief is open, mock two or three directions as quick screens and let the user choose. Bold is fine; safe and average is the failure. For marketing pages, the `design-taste-frontend` run (inventory, draw a direction, section blueprints) is a good second source.
+In DESIGN.md (template: `templates/DESIGN.md`), write the direction in one or two sentences plus the signatures. Choose type with `references/fonts.md` (the faces people now read as AI-made, and good alternatives). Then prove the picks before building for real: make a quick clickable prototype (a single HTML page, or a Claude artifact if the agent has them) of the main screen, with a switch for each open question (light or dark, where settings sit, how a picker shows, which type pairing), so the user sees every option against the others and chooses. Record the choices in DESIGN.md. The library's HeyReel `APP-DIRECTION.md` shows this step. Bold is fine; safe and average is the failure. For marketing pages, the `design-taste-frontend` run (inventory, draw a direction, section blueprints) is a good second source.
 
 ## Step 4: craft and motion (Emil Kowalski)
 
