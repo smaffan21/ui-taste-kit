@@ -26,16 +26,16 @@ Show the user the dry-run output before the real run if any existing skill will 
 
 ## 4. Other agents
 
-- **Cursor:** skills are not loaded from a global folder. Paste the contents of `global/RULES.md` into Cursor Settings, Rules, User Rules, replacing `{{SKILLS}}` with the folder where the skills live (for example `~/ui-taste-kit/skills`). In a project, an agent can also read `skills/ui-playbook/SKILL.md` directly when the rules point to it.
+- **Cursor:** skills are not loaded from a global folder. Paste the contents of `global/RULES.md` into Cursor Settings, Rules, User Rules, replacing `{{SKILLS}}` with the folder where the skills live (for example `~/ui-taste-kit/skills`). In a project, an agent can also read `skills/ui-unslopper/SKILL.md` directly when the rules point to it.
 - **Gemini CLI:** append `global/RULES.md` to `~/.gemini/GEMINI.md` with `{{SKILLS}}` replaced the same way.
 - **Windsurf, Copilot, any other agent:** put `global/RULES.md` (with the path filled in) in its global or project rules file.
-- **ChatGPT or a chat window with no files:** paste `skills/ui-playbook/SKILL.md` and `skills/ui-playbook/references/house-rules.md` at the start of a UI conversation.
+- **ChatGPT or a chat window with no files:** paste `skills/ui-unslopper/SKILL.md`, `skills/ui-unslopper/modes/build.md` and `skills/ui-unslopper/references/house-rules.md` at the start of a UI conversation.
 
 ## 5. Check it worked
 
-- The skills folder now has `ui-playbook`, `emil-design-eng`, `design-taste-frontend`, `impeccable`, `frontend-design`, `web-design-guidelines`, `ux-copy`, `stop-slop`.
+- The skills folder now has `ui-unslopper`, `emil-design-eng`, `design-taste-frontend`, `impeccable`, `frontend-design`, `web-design-guidelines`, `ux-copy`, `stop-slop`.
 - The global instructions file contains the block between `<!-- ui-taste-kit:start -->` and `<!-- ui-taste-kit:end -->`.
-- New sessions load the skills by themselves. In this session, read `ui-playbook/SKILL.md` from the installed skills folder directly for step 6.
+- New sessions load the skills by themselves. In this session, read `ui-unslopper/SKILL.md` from the installed skills folder directly for step 6.
 
 ## 6. Start on their app
 
@@ -43,8 +43,8 @@ Installing is only the first part. Then:
 
 1. Tell the user in two lines what is installed and what happens next.
 2. Ask which app or project to set up first, and where it is (a folder path or a repo). If the current folder is already an app, offer that one.
-3. Read the installed `ui-playbook` skill and run it on that project from step 0. In order: understand the app (`design/APP.md`), build the references folder from the kit's `library/` and new captures (`design/references/` with a gallery for the user to pick from), write the analysis, set the direction, decide the motion rules, build the design sheet and the components in the project's own stack, check everything with the design skills, then ask the user to approve the sheet.
-4. Keep them posted with one line per step. Stop and ask at the two points that need them: picking references in the gallery, and approving the sheet.
+3. Read the installed `ui-unslopper` skill and run it on that project. It inspects the app first, then writes a plan (usually a Build set-up run) and waits for the user's go. The Build run then: understands the app (`design/APP.md`), builds the references folder (`design/references/` with a gallery to pick from; the kit's `library/` shows what good looks like), writes the analysis, prototypes the directions, decides the motion rules, builds the components and the design sheet in the project's own stack, checks everything with the design skills, and asks for approval of the sheet. Every phase leaves a file in `design/runs/`.
+4. Keep them posted with one line per step. Stop at the points that need them: the plan, the reference picks, the direction, and the sheet.
 
 If they would rather start later, tell them how: open any app with their agent and say "set up the UI with the kit" or just ask for a UI change; the global rules send the agent through the same steps.
 

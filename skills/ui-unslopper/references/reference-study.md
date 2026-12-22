@@ -34,8 +34,8 @@ linear https://linear.app
 Then:
 
 ```
-node <ui-playbook>/scripts/capture-refs.mjs design/references --list design/references/sites.txt
-node <ui-playbook>/scripts/gallery.mjs design/references
+node <skill>/scripts/capture-refs.mjs design/references --list design/references/sites.txt
+node <skill>/scripts/gallery.mjs design/references
 ```
 
 Per site you get `desktop.jpg` (full page), `mobile.jpg`, `desktop-NN.jpg` (one screen each, as a visitor scrolls) and `tokens.json` (computed fonts, sizes, weights, tracking, colours, radii and shadows of headings, body, buttons, inputs, cards, nav and footer). The gallery is `design/references/index.html`: the user opens it, presses Keep on what they like and pastes back the copied list. Save it as `design/references/PICKS.md`.

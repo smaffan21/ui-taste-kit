@@ -63,9 +63,12 @@ for (const a of targets) {
       mkdirSync(a.skills, { recursive: true });
       cpSync(join(KIT, 'skills', s), dest, { recursive: true });
       writeFileSync(join(dest, '.ui-taste-kit'), 'Installed by ui-taste-kit. Reinstalling replaces this folder without a backup.\n');
-      if (s === 'ui-playbook') writeFileSync(join(dest, 'KIT_PATH'), KIT.replace(/\\/g, '/') + '\n');
+      if (s === 'ui-unslopper') writeFileSync(join(dest, 'KIT_PATH'), KIT.replace(/\\/g, '/') + '\n');
     }
   }
+  // Earlier versions of the kit installed the playbook as ui-playbook; remove that copy.
+  const oldSkill = join(a.skills, 'ui-playbook');
+  if (existsSync(join(oldSkill, '.ui-taste-kit'))) { log(`  remove old ui-playbook (now ui-unslopper)`); if (!dry) rmSync(oldSkill, { recursive: true, force: true }); }
   if (!dry && !uninstall && process.platform !== 'win32') {
     const launcher = join(a.skills, 'impeccable', 'scripts', 'impeccable');
     if (existsSync(launcher)) chmodSync(launcher, 0o755);

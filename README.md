@@ -2,7 +2,7 @@
 
 A setup for AI coding agents (Claude Code, Codex, Cursor and others) so the interfaces they build stop looking AI-generated.
 
-It installs one process that every UI task goes through:
+It installs **ui-unslopper**, one skill with three modes (Strategy, Build, Refine). Every run follows the same order: inspect what is there, write a plan you approve, do only what the plan says, check the result, report. The Build mode, which sets up an app's design, goes like this:
 
 1. **Look for an approved design sheet** in the project. If there is one, build only from it.
 2. If not, **understand the app**: what it is, who it is for, its stack, every screen, what it looks like today, the components it needs.
@@ -29,7 +29,7 @@ Or do it yourself: `node install.mjs` (Node 18+; Node 22 and Chrome for the brow
 
 | Path | What it is |
 | --- | --- |
-| `skills/ui-playbook/` | The process. `SKILL.md` is the run; `references/` holds the house rules, the reference-study method, what a design sheet contains, the font guide and the mobile path; `scripts/capture-refs.mjs` captures reference sites and `scripts/gallery.mjs` turns them into a page to pick from; `templates/DESIGN.md` |
+| `skills/ui-unslopper/` | The skill. `SKILL.md` is the run order and picks the mode; `modes/` holds Strategy, Build and Refine; `references/` holds the house rules, the reference-study method, what a design sheet contains, the font guide and the mobile path; `scripts/capture-refs.mjs` captures reference sites and `scripts/gallery.mjs` turns them into a page to pick from; `templates/` holds the DESIGN.md and plan templates |
 | `skills/emil-design-eng/` | Emil Kowalski's design engineering rules (MIT) |
 | `skills/design-taste-frontend/` | tasteskill: art direction library, lint and real-browser inspector (MIT, Leonxlnx) |
 | `skills/impeccable/` | Impeccable: design commands, detector and critique (Apache 2.0, Paul Bakaus) |

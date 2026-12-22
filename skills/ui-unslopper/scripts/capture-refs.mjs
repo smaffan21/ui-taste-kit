@@ -11,8 +11,8 @@
 // and <out-dir>/capture-log.txt. Screenshots are third-party material: keep them local (gitignore them)
 // and use them to study, never to copy.
 //
-// Zero dependencies: drives an installed Chrome, Edge or Chromium through the browser client that ships
-// with the design-taste-frontend skill (installed next to this one). Node 22+. Set CHROME_PATH if needed.
+// Zero dependencies: drives an installed Chrome, Edge or Chromium through the small browser client in
+// lib/cdp.mjs (from tasteskill, MIT). Node 22+. Set CHROME_PATH if needed.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -20,13 +20,14 @@ import { homedir } from 'node:os';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const candidates = [
+  join(here, 'lib', 'cdp.mjs'),
   join(here, '..', '..', 'design-taste-frontend', 'scripts', 'lib', 'cdp.mjs'),
   join(homedir(), '.claude', 'skills', 'design-taste-frontend', 'scripts', 'lib', 'cdp.mjs'),
   join(homedir(), '.agents', 'skills', 'design-taste-frontend', 'scripts', 'lib', 'cdp.mjs'),
 ];
 const cdpPath = candidates.find(existsSync);
 if (!cdpPath) {
-  console.error('Needs the design-taste-frontend skill installed next to this one (its scripts/lib/cdp.mjs). Looked in:\n' + candidates.join('\n'));
+  console.error('Browser client lib/cdp.mjs is missing. Looked in:\n' + candidates.join('\n'));
   process.exit(2);
 }
 const { Browser, sleep } = await import(pathToFileURL(cdpPath).href);

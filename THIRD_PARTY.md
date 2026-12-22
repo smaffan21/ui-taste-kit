@@ -12,4 +12,4 @@ These folders are copies of other people's open-source skills, pinned at the ver
 | `skills/ux-copy` | github.com/anthropics/knowledge-work-plugins (design plugin) | Apache 2.0 |
 | `skills/stop-slop` | github.com/hardikpandya/stop-slop (Hardik Pandya) | MIT |
 
-`skills/ui-playbook/scripts/capture-refs.mjs` drives the browser through the client in `design-taste-frontend/scripts/lib/cdp.mjs` (MIT).
+`skills/ui-unslopper/scripts/lib/cdp.mjs` is a copy of tasteskill's browser client (MIT, Leonxlnx), with its licence beside it.
