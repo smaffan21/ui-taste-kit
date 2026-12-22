@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slop checker · design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
+    <link rel="stylesheet" href="../system.css" />
+    <link rel="stylesheet" href="checker.css" />
+    <link rel="stylesheet" href="../ds.css" />
+  </head>
+  <body>
+    <main class="container-narrow" style="padding-block: var(--space-8)">
+      <h1 class="display-l">Slop checker</h1>
+      <p class="lead">The form and verdict states for <code>/check</code> and <code>/check/[id]</code>. Styles live in <code>features/checker.css</code> and build on the composer and verdict card in <code>system.css</code>. Names and numbers here are design samples.</p>
+
+      <section class="ds-group" style="margin-top: var(--space-7)">
+        <h3>Form</h3>
+        <div class="ds-specimen">
+          <div class="check-shell" style="margin-top: 0">
+            <form class="composer check-form" onsubmit="return false">
+              <div class="field">
+                <label class="label" for="s-name">Name</label>
+                <input id="s-name" class="input check-name-input" placeholder="Nexora" />
+              </div>
+              <div class="field">
+                <label class="label" for="s-desc">What it does <span class="muted">(optional)</span></label>
+                <textarea id="s-desc" class="input check-textarea" rows="2" placeholder="A habit tracker that keeps your streaks going"></textarea>
+                <span class="field-hint">With a description, we also ask four AI models to name it and see if they land on yours.</span>
+              </div>
+              <div class="composer-row">
+                <label class="check-optin"><input type="checkbox" /> Add this name to the public slop index</label>
+                <button class="btn btn-primary" type="submit">Check the name</button>
+              </div>
+            </form>
+            <p class="btn-note">Free, 10 checks a day, no account.</p>
+          </div>
+          <p class="ds-note">The opt-in box is off by default. While checking with a description, the button reads "Asking the models".</p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Error</h3>
+        <div class="ds-specimen">
+          <p class="notice" role="alert">You've used today's 10 free checks. Come back tomorrow.</p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Verdict: slop, predicted by the models</h3>
+        <div class="ds-specimen is-alt">
+          <div class="check-result" style="margin-top: 0">
+            <article class="verdict check-verdict">
+              <div class="verdict-score is-high" role="img" aria-label="Slop score 100 out of 100, slop">100</div>
+              <div class="check-verdict-body">
+                <p class="display-m check-verdict-name"><span class="strike">Streakify</span></p>
+                <p class="lead check-verdict-line">4 out of 4 AIs would have named it this.</p>
+                <ul class="verdict-reasons">
+                  <li>Asked to name this product, 4 models suggested Streakly, StreakKeeper, Streakify</li>
+                  <li>Ends in -ify, a common AI ending</li>
+                  <li>Glues the description word "streaks" onto something</li>
+                </ul>
+              </div>
+            </article>
+            <div class="check-share">
+              <button class="btn btn-sm" type="button">Copy share link</button>
+              <a class="btn btn-sm" href="#">Post on X</a>
+              <a class="btn btn-sm btn-primary" href="#">Generate names that score low</a>
+            </div>
+            <p class="field-hint check-remaining">7 checks left today.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Verdict: leaning slop</h3>
+        <div class="ds-specimen is-alt">
+          <article class="verdict check-verdict">
+            <div class="verdict-score is-mid" role="img" aria-label="Slop score 25 out of 100, leaning slop">25</div>
+            <div class="check-verdict-body">
+              <p class="display-m check-verdict-name">Daymark</p>
+              <p class="lead check-verdict-line">1 out of 4 AIs came up with it too.</p>
+              <ul class="verdict-reasons">
+                <li>Asked to name this product, one model suggested Daymark</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Verdict: clean, no description</h3>
+        <div class="ds-specimen is-alt">
+          <article class="verdict check-verdict">
+            <div class="verdict-score is-low" role="img" aria-label="Slop score 0 out of 100, clean">0</div>
+            <div class="check-verdict-body">
+              <p class="display-m check-verdict-name">Basecamp</p>
+              <p class="lead check-verdict-line">No slop patterns found.</p>
+              <p class="check-verdict-clean">No ending, root or habit from the slop list matched.</p>
+              <p class="field-hint check-verdict-hint">Add a one-line description to see whether AIs would have named it this.</p>
+            </div>
+          </article>
+          <p class="ds-note">The description hint only shows on the form result, not on the share page.</p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Share image</h3>
+        <div class="ds-specimen">
+          <p>Generated per check at <code>/check/[id]/opengraph-image</code> (1200 × 630) with <code>next/og</code>: score ring in the band colour, the name struck in red pen when it scores 60 or more, the verdict line, and a marker-highlighted "Check your own name".</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

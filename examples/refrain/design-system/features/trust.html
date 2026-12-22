@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trust pages · design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
+    <link rel="stylesheet" href="../system.css" />
+    <link rel="stylesheet" href="trust.css" />
+    <link rel="stylesheet" href="../ds.css" />
+  </head>
+  <body>
+    <main class="container" style="padding-block: var(--space-8)">
+      <h1 class="display-l">Trust pages</h1>
+      <p class="lead">
+        The long-form layout for <code>/privacy</code> and <code>/terms</code>, and the stat cards for <code>/open</code>. Styles live in
+        <code>features/trust.css</code>. Numbers here are design samples; the live pages read them from D1.
+      </p>
+
+      <section class="ds-group" style="margin-top: var(--space-7)">
+        <h3>Policy page: date, body copy, list and contact</h3>
+        <div class="ds-specimen">
+          <p class="trust-updated" style="margin-top: 0">Last updated 8 November 2026</p>
+          <div class="trust-doc" style="margin-top: var(--space-6)">
+            <h2>Generating names</h2>
+            <p>Each time you run the generator, we store:</p>
+            <ul>
+              <li>your description and the tone you picked</li>
+              <li>every name the model returned, with its slop score and the .com status we found</li>
+            </ul>
+            <p>No IP address is stored with a run. The <a href="#">slop index</a> lists names from public sources, and <code>POST /api/v1/score</code> stores nothing.</p>
+            <h2>Contact</h2>
+            <p>Questions or deletion requests: <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Who receives what (.is-stacked: rows become blocks below 600px)</h3>
+        <div class="ds-specimen">
+          <div class="trust-table-wrap" style="margin-top: 0">
+            <table class="trust-table is-stacked">
+              <thead>
+                <tr>
+                  <th scope="col">Service</th>
+                  <th scope="col">What it receives</th>
+                  <th scope="col">Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">OpenRouter</th>
+                  <td>Descriptions from the generator and the checker</td>
+                  <td>Passes them to the model providers</td>
+                </tr>
+                <tr>
+                  <th scope="row">Verisign RDAP</th>
+                  <td>The .com address for each name</td>
+                  <td>Checks whether the .com is registered</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Open stats: cards, note and empty state</h3>
+        <div class="ds-specimen">
+          <div class="open-grid" style="margin-top: 0">
+            <div class="open-stat">
+              <span class="open-stat-value">1,284</span>
+              <span class="open-stat-label">Generator runs</span>
+              <span class="open-stat-week">212 in the last 7 days</span>
+            </div>
+            <div class="open-stat">
+              <span class="open-stat-value">15,402</span>
+              <span class="open-stat-label">Names shown</span>
+              <span class="open-stat-week">2,540 in the last 7 days</span>
+            </div>
+            <div class="open-stat is-blocked">
+              <span class="open-stat-value">41,977</span>
+              <span class="open-stat-label">Names crossed out</span>
+              <span class="open-stat-week">6,903 in the last 7 days</span>
+            </div>
+            <div class="open-stat">
+              <span class="open-stat-value">149</span>
+              <span class="open-stat-label">Names in the slop index</span>
+              <span class="open-stat-week">104 added in the last 7 days</span>
+            </div>
+          </div>
+          <p class="open-note">The slop filter crossed out 73% of the 57,379 names the model has returned so far.</p>
+          <p class="open-empty">No generator runs yet. The counters start with the first one.</p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Daily table</h3>
+        <div class="ds-specimen is-alt">
+          <div class="trust-table-wrap" style="margin-top: 0">
+            <table class="trust-table open-table">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Runs</th>
+                  <th scope="col">Names shown</th>
+                  <th scope="col">Crossed out</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">8 Nov</th>
+                  <td>34</td>
+                  <td>408</td>
+                  <td>1,122</td>
+                </tr>
+                <tr>
+                  <th scope="row">7 Nov</th>
+                  <td>12</td>
+                  <td>144</td>
+                  <td>390</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="open-generated">Generated 2026-11-08 14:02 UTC. Counting since 8 November 2026.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

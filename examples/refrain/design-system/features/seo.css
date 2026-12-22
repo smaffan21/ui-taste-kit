@@ -1,0 +1,193 @@
+/* Styles for the seo feature (PLAN.md section 16, T8): /name-generator/* and /alternatives/*.
+   Tokens and shared components (name-card, faq, tag, btn) come from system.css. */
+
+/* Hero actions */
+.seo-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Stored example runs */
+.seo-note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+}
+.seo-runs {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+.seo-run-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-4);
+}
+.seo-prompt {
+  margin: 0;
+  flex: 1 1 32ch;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.seo-crossed {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-2);
+}
+.seo-crossed .strike {
+  white-space: normal;
+}
+
+/* Naming guide and comparison prose */
+.seo-guide > .title {
+  margin-top: var(--space-6);
+}
+.seo-guide > .display-l + .title,
+.seo-guide > .display-m + p {
+  margin-top: var(--space-5);
+}
+.seo-guide p,
+.seo-guide li {
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+.seo-guide p {
+  margin: var(--space-3) 0 0;
+}
+.seo-guide ul {
+  margin: var(--space-4) 0 0;
+  padding-left: 1.2em;
+}
+.seo-guide li + li {
+  margin-top: var(--space-2);
+}
+.seo-guide a:not(.tag):not(.btn) {
+  color: var(--ink);
+}
+.seo-patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 !important;
+  list-style: none;
+}
+.seo-patterns li {
+  margin: 0 !important;
+}
+.seo-patterns .tag {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.seo-patterns .tag:hover {
+  border-color: var(--pen);
+  color: var(--pen-ink);
+}
+
+/* Other categories */
+.seo-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.seo-links a {
+  color: var(--ink-2);
+}
+.seo-links a:hover {
+  color: var(--ink);
+}
+
+/* Index grid */
+.seo-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.seo-cat {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: border-color 140ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.seo-cat:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-1);
+}
+
+/* Alternatives pages */
+.seo-checked {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-3);
+}
+.seo-table-wrap {
+  margin-top: var(--space-5);
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.seo-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.seo-table th,
+.seo-table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+.seo-table thead th {
+  border-top: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+.seo-table tbody th {
+  width: 22%;
+  font-weight: 600;
+}
+.seo-table td {
+  width: 39%;
+  color: var(--ink-2);
+}
+.seo-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+.seo-sources {
+  padding-left: 1.2em;
+}
+@media (max-width: 800px) {
+  .seo-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .seo-runs {
+    gap: var(--space-7);
+  }
+}

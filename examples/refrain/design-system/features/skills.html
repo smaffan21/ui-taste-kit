@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skills specimen · Refrain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
+    <link rel="stylesheet" href="../system.css" />
+    <link rel="stylesheet" href="skills.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+      </defs>
+    </svg>
+
+    <main>
+      <section class="section center" style="padding-top: var(--space-8)">
+        <div class="container-narrow">
+          <h1 class="display-xl">The slop filter, <span class="mark">inside your own agent</span></h1>
+          <p class="lead">Command line with copy button (<code>.cmd</code>), default and copied states.</p>
+          <div style="margin-top: var(--space-6); max-width: 640px; margin-inline: auto" class="stack">
+            <div class="cmd">
+              <code>curl -fsSL https://antislop-namer.smaffan21.workers.dev/skill-files/install.sh | sh</code>
+              <button type="button" class="cmd-copy"><svg><use href="#i-copy" /></svg><span>Copy</span></button>
+            </div>
+            <div class="cmd">
+              <code>curl -fsSL https://antislop-namer.smaffan21.workers.dev/skill-files/install.sh | sh -s -- --codex</code>
+              <button type="button" class="cmd-copy"><svg><use href="#i-check" /></svg><span>Copied</span></button>
+            </div>
+          </div>
+          <p class="skills-fine">Installs both skills into <code>~/.claude/skills</code>. <a href="#">Read the script first</a>, it's short.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <h2 class="display-l center">Skill cards (<code>.skill-grid</code>, <code>.skill-card</code>)</h2>
+          <div class="skill-grid">
+            <article class="skill-card">
+              <h3 class="title">Anti-slop namer</h3>
+              <p>Names your product. It writes a one-line brief, 40 candidates across seven strategies, crosses out the slop, checks each .com and shows the 12 that survive.</p>
+              <dl class="skill-facts">
+                <div><dt>Needs</dt><dd>One sentence about what you built</dd></div>
+                <div><dt>Try</dt><dd>“Name my app: a habit tracker for people who keep breaking streaks.”</dd></div>
+              </dl>
+              <div class="cmd">
+                <code>mkdir -p ~/.claude/skills/anti-slop-namer &amp;&amp; curl -fsSL https://antislop-namer.smaffan21.workers.dev/skill-files/skills/anti-slop-namer/SKILL.md -o ~/.claude/skills/anti-slop-namer/SKILL.md</code>
+                <button type="button" class="cmd-copy"><svg><use href="#i-copy" /></svg><span>Copy</span></button>
+              </div>
+              <div class="skill-links">
+                <a href="#">Read SKILL.md <svg><use href="#i-arrow" /></svg></a>
+                <a href="#">Read slop-list.md <svg><use href="#i-arrow" /></svg></a>
+              </div>
+            </article>
+            <article class="skill-card">
+              <h3 class="title">Anti-slop check</h3>
+              <p>Scores a name you already have from 0 to 100, lists every rule that fired, and suggests cleaner alternatives when it would be crossed out.</p>
+              <dl class="skill-facts">
+                <div><dt>Needs</dt><dd>A name, and a description if you have one</dd></div>
+                <div><dt>Try</dt><dd>“Does Lumora sound like an AI named it?”</dd></div>
+              </dl>
+              <div class="cmd">
+                <code>mkdir -p ~/.claude/skills/anti-slop-check &amp;&amp; curl -fsSL https://antislop-namer.smaffan21.workers.dev/skill-files/skills/anti-slop-check/SKILL.md -o ~/.claude/skills/anti-slop-check/SKILL.md</code>
+                <button type="button" class="cmd-copy"><svg><use href="#i-copy" /></svg><span>Copy</span></button>
+              </div>
+              <div class="skill-links">
+                <a href="#">Read SKILL.md <svg><use href="#i-arrow" /></svg></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container-narrow">
+          <h2 class="display-l">Install guide (<code>.install-block</code>)</h2>
+          <div class="install-block">
+            <h3 class="title">Custom GPT</h3>
+            <ol class="skill-steps">
+              <li>In ChatGPT, open <strong>Explore GPTs</strong>, then <strong>Create</strong>, then the <strong>Configure</strong> tab.</li>
+              <li>Paste <a href="#">instructions.md</a> into Instructions.</li>
+              <li>Upload <a href="#">slop-list.md</a> under Knowledge, and turn on web search.</li>
+            </ol>
+            <div class="cmd">
+              <code>https://antislop-namer.smaffan21.workers.dev/skill-files/gpt/openapi.yaml</code>
+              <button type="button" class="cmd-copy"><svg><use href="#i-copy" /></svg><span>Copy</span></button>
+            </div>
+            <p class="muted small">Codex reads skills from <code>~/.agents/skills</code>.</p>
+          </div>
+          <h3 class="title" style="margin-top: var(--space-7)">API response (<code>.skill-response</code>)</h3>
+          <pre class="skill-response">{
+  "name": "Lumora",
+  "score": 55,
+  "band": "mid",
+  "blocked": true,
+  "reasons": ["Ends in -ora, a common AI ending (+55)"]
+}</pre>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

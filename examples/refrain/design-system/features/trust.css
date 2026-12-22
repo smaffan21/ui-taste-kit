@@ -1,0 +1,201 @@
+/* Styles for the trust feature (PLAN.md section 16): /privacy, /terms and /open. Tokens come from system.css. */
+
+/* Long-form policy pages: a short hero, then the body column on the same left edge */
+.trust-hero {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-6);
+}
+.trust-hero + .section {
+  padding-top: 0;
+}
+.trust-updated {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+.trust-doc {
+  color: var(--ink-2);
+}
+.trust-doc h2 {
+  margin: var(--space-7) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.trust-doc h2:first-child {
+  margin-top: 0;
+}
+.trust-doc p,
+.trust-doc ul {
+  margin: var(--space-3) 0 0;
+}
+.trust-doc ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.trust-doc li::marker {
+  color: var(--ink-3);
+}
+.trust-doc li + li {
+  margin-top: var(--space-2);
+}
+.trust-doc a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trust-doc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.trust-doc code,
+.open-note code,
+.trust-table code {
+  font-size: 0.92em;
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}
+.trust-doc .placeholder {
+  display: inline-block;
+  margin-top: var(--space-6);
+}
+
+/* Who receives what: scrolls sideways on small screens instead of squeezing */
+.trust-table-wrap {
+  margin-top: var(--space-4);
+  overflow-x: auto;
+}
+.trust-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.trust-table th,
+.trust-table td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.trust-table thead th {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+.trust-table tbody th {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* .is-stacked: on phones each row becomes a block (service, then what, then why) */
+@media (max-width: 600px) {
+  .trust-table.is-stacked {
+    min-width: 0;
+  }
+  .trust-table.is-stacked thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .trust-table.is-stacked tr {
+    display: block;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+  .trust-table.is-stacked th,
+  .trust-table.is-stacked td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .trust-table.is-stacked td {
+    margin-top: var(--space-1);
+  }
+  .trust-table.is-stacked td:last-child {
+    color: var(--ink-3);
+  }
+}
+
+/* Open stats */
+.open-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+.open-stat {
+  padding: var(--space-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.open-stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--display-m);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.open-stat.is-blocked .open-stat-value {
+  color: var(--pen-ink);
+}
+.open-stat-label {
+  display: block;
+  margin-top: var(--space-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+.open-stat-week {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.open-note {
+  margin: var(--space-5) 0 0;
+  color: var(--ink-2);
+}
+.open-empty {
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+.section-alt .open-empty {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.open-table {
+  min-width: 0;
+  max-width: 640px;
+  font-variant-numeric: tabular-nums;
+}
+.open-table td:not(:first-child),
+.open-table thead th:not(:first-child) {
+  text-align: right;
+}
+.open-generated {
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+.open-generated a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.section-alt .trust-table code {
+  background: var(--paper-3);
+}

@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School Tracker Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap">
+<script>try{if(localStorage.getItem('sts.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<style>
+/* =====================================================================
+   TOKENS  (source of truth; port to the app's tokens.ts)
+   Light is the primary theme. Every text pair is checked live in
+   "Contrast" and must stay >= 4.5:1.
+   ===================================================================== */
+:root {
+  --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-18: 18px;
+  --fs-20: 20px; --fs-24: 24px; --fs-28: 28px;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+
+  /* radius: soft style. Cards 20, wells 12, controls fully round. */
+  --r-s: 12px; --r-l: 20px; --r-pill: 999px;
+
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --dur-press: 120ms; --dur-fast: 160ms; --dur-base: 220ms; --dur-slow: 280ms;
+
+  --font: "Urbanist", "Segoe UI", system-ui, sans-serif;
+
+  /* ---- colour: light (primary) ---- */
+  --bg: #eef5fb;          /* app ground */
+  --surface: #ffffff;     /* cards: white with a thin edge, no shadow */
+  --surface-2: #f3f7fb;   /* wells inside cards, pack items */
+  --surface-3: #e4edf6;   /* tracks, skeleton bars, neutral pills */
+  --line: #e1e9f1;        /* row rules inside a card */
+  --line-strong: #c4d2e0; /* quiet borders: secondary buttons, the empty-state frame */
+  --edge: #d6e2ee;        /* the thin outline round every card (D-113) */
+  --control: #74869b;     /* unfilled things you tap: checks, pack boxes, inputs. 3:1 */
+  --text: #132030;
+  --text-2: #475668;
+  --text-3: #526176;      /* meta. AA on every surface */
+
+  /* accent: the one hue. Main action, selection, and "needs your answer". */
+  --accent: #1f74c4;
+  --accent-text: #1866b0;
+  --accent-soft: #d5e7fb;
+  --on-accent: #ffffff;
+
+  /* status: only where state needs a signal, always with a word */
+  --danger: #c7354f;  --danger-text: #b8304a;  --danger-soft: #fce8ec;
+  --warning-text: #94530a; --warning-soft: #fdf0dc;
+  --success: #1a7f55; --success-text: #157049; --success-soft: #e0f5ec;
+
+  /* child identity: pale avatar + same-hue initial. Never status. Neighbours >= 60deg apart. */
+  --child-1: #2f78c4; --child-2: #c2417f; --child-3: #5f7a1a;
+  --child-4: #0f8079; --child-5: #99602f; --child-6: #56677a;
+
+  /* the only shadow: things that float (toast, sheet, menu) */
+  --shadow-float: 0 12px 32px rgba(25, 45, 70, .16), 0 2px 6px rgba(25, 45, 70, .08);
+  color-scheme: light;
+}
+
+/* Dark is opt-in only. It never follows the OS setting. */
+:root[data-theme="dark"] {
+  --bg: #0e1724; --surface: #152233; --surface-2: #1a2a3e; --surface-3: #1d2f45;
+  --line: #22344a; --line-strong: #3a5573; --edge: #2a3f58; --control: #7089a6;
+  --text: #e8eef5; --text-2: #b3c0cf; --text-3: #93a3b6;
+  --accent: #2470ba; --accent-text: #8cc6fb; --accent-soft: #16314d; --on-accent: #ffffff;
+  --danger: #c23a52; --danger-text: #ff98a8; --danger-soft: #45202a;
+  --warning-text: #ffc773; --warning-soft: #3d2c12;
+  --success: #2fae7a; --success-text: #7fdcb1; --success-soft: #143a2c;
+  --child-1: #5aa2ec; --child-2: #e27ab0; --child-3: #9cbc4a; --child-4: #33b5ac; --child-5: #d59a66; --child-6: #9fb0c4;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+/* ---------- type roles ---------- */
+.t-title-1     { font-size: var(--fs-28); font-weight: var(--fw-bold); line-height: 1.15; letter-spacing: -.015em; }
+.t-title-2     { font-size: var(--fs-24); font-weight: var(--fw-bold); line-height: 1.2;  letter-spacing: -.01em; }
+.t-title-3     { font-size: var(--fs-20); font-weight: var(--fw-bold); line-height: 1.25; }
+.t-headline    { font-size: var(--fs-18); font-weight: var(--fw-semibold); line-height: 1.3; }
+.t-lead        { font-size: var(--fs-18); font-weight: var(--fw-medium);   line-height: 1.4; }
+.t-body-strong { font-size: var(--fs-16); font-weight: var(--fw-semibold); line-height: 1.35; }
+.t-body        { font-size: var(--fs-16); font-weight: var(--fw-regular);  line-height: 1.5; }
+.t-callout     { font-size: var(--fs-14); font-weight: var(--fw-regular);  line-height: 1.45; }
+.t-label       { font-size: var(--fs-14); font-weight: var(--fw-semibold); line-height: 1.3; }
+.t-footnote    { font-size: var(--fs-12); font-weight: var(--fw-medium);   line-height: 1.35; }
+.c-2 { color: var(--text-2); } .c-3 { color: var(--text-3); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-size: var(--fs-16); line-height: 1.5; color: var(--text); background: var(--bg); min-height: 100vh; }
+h1, h2, h3, h4, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i.s { width: 16px; height: 16px; }
+.press { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.press:active:not(:disabled) { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-property: opacity, background-color, color, border-color !important; }
+  .press:active:not(:disabled) { transform: none; }
+}
+
+/* ---------- doc chrome (this reference page only) ---------- */
+.doc { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-8); max-width: 1240px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) 80px; }
+.toc { position: sticky; top: var(--sp-6); align-self: start; display: grid; gap: 2px; }
+.toc b { font-size: var(--fs-14); font-weight: var(--fw-semibold); margin: var(--sp-4) 0 var(--sp-1); }
+.toc a { color: var(--text-2); text-decoration: none; font-size: var(--fs-14); padding: 6px 10px; border-radius: var(--r-s); }
+@media (hover: hover) { .toc a:hover { background: var(--surface); color: var(--text); } }
+.doc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-10); }
+.doc-head p { margin-top: var(--sp-2); max-width: 62ch; }
+.sec { margin-bottom: 56px; scroll-margin-top: var(--sp-6); }
+.sec > h2 { margin-bottom: var(--sp-1); }
+.sec > p { margin-bottom: var(--sp-5); max-width: 70ch; }
+.panel { background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-l); padding: var(--sp-6); }
+.panel + .panel { margin-top: var(--sp-4); }
+.panel h3 { margin-bottom: var(--sp-4); }
+.row-wrap { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.note { font-size: var(--fs-14); color: var(--text-3); margin-top: var(--sp-3); max-width: 70ch; }
+.spec { font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-3); font-variant-numeric: tabular-nums; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .86em; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; color: var(--text-2); }
+@media (max-width: 900px) {
+  .doc { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4) 64px; }
+  .toc { display: none; }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: var(--sp-4); }
+}
+.type-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 130px; gap: var(--sp-4); align-items: baseline; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.type-row:last-child { border-bottom: 0; }
+@media (max-width: 640px) { .type-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); } }
+.weights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+.weight { background: var(--surface); border-radius: var(--r-l); padding: var(--sp-5); }
+.weight .big { font-size: 48px; line-height: 1; margin-bottom: var(--sp-3); }
+@media (max-width: 900px) { .weights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .weights { grid-template-columns: minmax(0, 1fr); } }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--sp-3); }
+.sw { border-radius: var(--r-s); overflow: hidden; background: var(--surface-2); }
+.sw i { display: block; height: 52px; }
+.sw div { padding: var(--sp-2) var(--sp-3) var(--sp-3); display: grid; gap: 2px; }
+.sw b { font-size: var(--fs-14); font-weight: var(--fw-semibold); }
+.sw span { font-size: var(--fs-12); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ctable { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
+.ctable th { text-align: left; font-weight: var(--fw-regular); color: var(--text-3); font-size: var(--fs-12); padding: var(--sp-2); }
+.ctable td { padding: var(--sp-2); border-top: 1px solid var(--line); }
+.ctable .sample { border-radius: 8px; padding: 4px 10px; display: inline-block; font-weight: var(--fw-medium); }
+.pass { color: var(--success-text); font-weight: var(--fw-semibold); } .fail { color: var(--danger-text); font-weight: var(--fw-semibold); }
+.space-row { display: grid; grid-template-columns: 64px 44px minmax(0, 1fr); gap: var(--sp-3); align-items: center; padding: 5px 0; }
+.space-row i { display: block; height: 10px; background: var(--accent); border-radius: 3px; }
+.radius-demo { width: 84px; height: 84px; background: var(--accent-soft); }
+.elev-demo { min-height: 104px; border-radius: var(--r-l); display: grid; place-content: center; text-align: center; gap: 2px; padding: var(--sp-4); }
+
+/* =====================================================================
+   COMPONENTS
+   ===================================================================== */
+
+/* Button: fully round, flat, no glow */
+.btn { --h: 48px; height: var(--h); min-width: var(--h); border: 0; border-radius: var(--r-pill); padding: 0 var(--sp-5); display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); font-size: var(--fs-16); font-weight: var(--fw-semibold); line-height: 1; white-space: nowrap; }
+.btn.sm { --h: 36px; padding: 0 var(--sp-4); font-size: var(--fs-14); }
+.btn.lg { --h: 56px; padding: 0 var(--sp-6); }
+.btn.block { width: 100%; }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.secondary { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.btn.soft { background: var(--accent-soft); color: var(--accent-text); }
+.btn.ghost { background: transparent; color: var(--accent-text); padding: 0 var(--sp-3); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.danger-soft { background: var(--danger-soft); color: var(--danger-text); }
+.btn:disabled { background: var(--surface-3); color: var(--text-3); cursor: not-allowed; box-shadow: none; }
+@media (hover: hover) {
+  .btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, #000); }
+  .btn.secondary:hover:not(:disabled), .btn.ghost:hover:not(:disabled) { background: var(--surface-2); }
+}
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Icon button: plain glyph on a quiet round fill */
+.ibtn { width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--surface); color: var(--text-2); flex: none; }
+.ibtn.on-surface { background: var(--surface-2); }
+.ibtn.accent { background: var(--accent); color: var(--on-accent); }
+@media (hover: hover) { .ibtn:hover { color: var(--text); } .ibtn.accent:hover { color: var(--on-accent); } }
+
+/* Field */
+.field { display: grid; gap: 8px; }
+.field label { font-size: var(--fs-14); font-weight: var(--fw-semibold); }
+.field .help { font-size: var(--fs-14); color: var(--text-3); }
+.field .err { font-size: var(--fs-14); color: var(--danger-text); display: flex; gap: 6px; align-items: center; }
+.input { height: 48px; border-radius: var(--r-s); border: 1.5px solid var(--control); background: var(--surface); padding: 0 var(--sp-4); font-size: var(--fs-16); width: 100%; transition: border-color var(--dur-fast) ease; }
+.input::placeholder { color: var(--text-3); }
+.input:focus { outline: none; border-color: var(--accent); }
+.input.invalid { border-color: var(--danger); }
+.search { position: relative; }
+.search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; color: var(--text-3); }
+.search .input { padding-left: 44px; }
+
+/* Completion checkbox */
+.check { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--control); background: var(--surface); display: grid; place-items: center; color: transparent; padding: 0; flex: none; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+.check svg { width: 15px; height: 15px; stroke-width: 2.6; transform: scale(.6); opacity: 0; transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) ease; }
+.check[aria-checked="true"] { background: var(--success); border-color: var(--success); color: #fff; }
+.check[aria-checked="true"] svg { transform: scale(1); opacity: 1; }
+.check:active { transform: scale(.92); }
+.task.is-overdue .check[aria-checked="false"] { border-color: var(--danger-text); }
+
+/* Switch */
+.switch { width: 50px; height: 30px; border-radius: var(--r-pill); border: 0; background: var(--surface-3); padding: 3px; display: inline-flex; flex: none; transition: background-color var(--dur-base) var(--ease-out); }
+.switch i { width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.18); transition: transform var(--dur-base) var(--ease-out); }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"] i { transform: translateX(20px); }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.setting:first-of-type { border-top: 0; }
+
+/* Segmented control */
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface-3); border-radius: var(--r-pill); padding: 4px; gap: 2px; }
+.seg button { border: 0; background: none; border-radius: var(--r-pill); padding: 0 var(--sp-4); height: 36px; font-size: var(--fs-14); font-weight: var(--fw-semibold); color: var(--text-2); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); }
+
+/* Child avatar + filter chip */
+.avatar { --c: var(--child-1); width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--c) 15%, var(--surface)); color: var(--c); display: inline-grid; place-items: center; font-size: var(--fs-14); font-weight: var(--fw-semibold); flex: none; }
+.avatar.sm { width: 22px; height: 22px; font-size: var(--fs-12); }
+.avatar.lg { width: 48px; height: 48px; font-size: var(--fs-18); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 var(--sp-3) 0 6px; border-radius: var(--r-pill); border: 1.5px solid transparent; background: var(--surface); font-size: var(--fs-14); font-weight: var(--fw-semibold); color: var(--text); white-space: nowrap; flex: none; }
+.chip.plain { padding-left: var(--sp-3); }
+.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--surface); }
+.chip[aria-pressed="true"] .avatar { background: var(--surface); }
+.chips { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; }
+/* Doc only: in the app the filter sits on the ground, so show it that way inside a white panel. */
+.panel .chips .chip:not([aria-pressed="true"]) { background: var(--bg); }
+
+/* Status pills: pale tint, dark text, only where mixed states sit together */
+.badge { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px 0 7px; border-radius: var(--r-pill); font-size: var(--fs-12); font-weight: var(--fw-semibold); white-space: nowrap; flex: none; }
+.badge svg.i { width: 14px; height: 14px; stroke-width: 2.2; }
+.badge.overdue { background: var(--danger-soft); color: var(--danger-text); }
+.badge.today { background: var(--warning-soft); color: var(--warning-text); }
+.badge.done { background: var(--success-soft); color: var(--success-text); }
+.badge.ask { background: var(--accent-soft); color: var(--accent-text); }
+.badge.neutral { background: var(--surface-3); color: var(--text-2); }
+/* Timing words on a meta line */
+.when { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-14); }
+.when.overdue { color: var(--danger-text); font-weight: var(--fw-semibold); }
+.when.today { color: var(--text); font-weight: var(--fw-semibold); }
+
+/* Task list: one white card, rows split by rules. Priority = order. */
+/* Section: a bold heading on the ground, then its card or field 8px below. Sections sit 24px apart. */
+.section { display: grid; gap: var(--sp-2); }
+.section-h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding: 0 var(--sp-1); }
+.tasklist { background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-l); padding: var(--sp-1) var(--sp-4); }
+.task { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--sp-3); align-items: start; padding: var(--sp-3) 0 14px; border-top: 1px solid var(--line); }
+.tasklist .task:first-child { border-top: 0; }
+.task .check { margin-top: -2px; }
+.task.can-dismiss { grid-template-columns: 28px minmax(0, 1fr) 24px; }
+.task .dismiss { width: 44px; height: 44px; margin: -8px -10px 0 -10px; display: grid; place-items: center; color: var(--text-3); background: none; border: 0; }
+.task .body { display: grid; gap: 6px; min-width: 0; }
+.task .title { font-size: var(--fs-16); font-weight: var(--fw-semibold); line-height: 1.35; }
+.task .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); font-size: var(--fs-14); color: var(--text-3); }
+.task .meta > span { display: inline-flex; align-items: center; gap: 5px; }
+.task .meta svg.i { width: 15px; height: 15px; }
+.task.is-done .title { text-decoration: line-through; text-decoration-color: var(--text-3); color: var(--text-3); }
+.task.is-done .meta .when { color: var(--text-3); font-weight: var(--fw-regular); }
+
+/* The question: one decision, answered in one tap. Accent field. */
+.ask { background: var(--accent-soft); border-radius: var(--r-l); padding: var(--sp-4); display: grid; gap: var(--sp-3); }
+.ask .q { display: flex; gap: var(--sp-2); align-items: flex-start; font-size: var(--fs-18); font-weight: var(--fw-semibold); color: var(--text); line-height: 1.3; }
+.ask .q svg.i { color: var(--accent-text); margin-top: 1px; }
+.ask .ctx { font-size: var(--fs-14); color: var(--text-2); margin-top: 2px; padding-left: 28px; }
+.ask .answers { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ask .answers .chip { background: var(--surface); border-color: transparent; }
+.ask .answers .btn.ghost { height: 36px; }
+
+/* For tomorrow: a white card laid out as a timetable. Time column + bag to pack. */
+.tomorrow { background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-l); padding: var(--sp-4); display: grid; gap: var(--sp-4); }
+.slot { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
+.slot .time { font-size: var(--fs-18); font-weight: var(--fw-semibold); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.slot .time small { display: block; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-2); }
+.slot .what { display: grid; gap: 2px; }
+.slot + .slot { padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.bag { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); }
+.bag-h { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-14); font-weight: var(--fw-semibold); }
+.pack { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.packitem { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 var(--sp-4) 0 10px; border-radius: var(--r-pill); border: 0; background: var(--surface-2); font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text); }
+.packitem .box { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--control); display: grid; place-items: center; color: transparent; transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.packitem .box svg { width: 12px; height: 12px; stroke-width: 3; }
+.packitem[aria-pressed="true"] { color: var(--text-3); text-decoration: line-through; }
+.packitem[aria-pressed="true"] .box { background: var(--success); border-color: var(--success); color: #fff; }
+
+/* Event row (Upcoming) */
+.event { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.event:first-child { border-top: 0; }
+.datebox { text-align: center; display: grid; padding-top: 2px; }
+.datebox small { font-size: var(--fs-12); font-weight: var(--fw-semibold); color: var(--text-3); line-height: 1.2; }
+.datebox b { font-size: var(--fs-24); font-weight: var(--fw-semibold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.prep { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-14); color: var(--text-2); }
+.event.is-cancelled .t-body-strong { text-decoration: line-through; color: var(--text-3); }
+.was { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--text-3); }
+
+/* School update */
+.update { padding: var(--sp-3) 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.update:first-child { border-top: 0; }
+.update .from { display: flex; align-items: center; gap: 6px; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-3); }
+.update p { color: var(--text-2); font-size: var(--fs-14); }
+
+/* Source evidence */
+.source { display: grid; gap: var(--sp-3); }
+.source-h { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-2); }
+.quote { background: var(--surface-2); border-radius: var(--r-s); padding: var(--sp-3) var(--sp-4); font-size: var(--fs-16); line-height: 1.55; color: var(--text); }
+.quote mark { background: var(--warning-soft); color: inherit; border-radius: 4px; padding: 0 3px; }
+.worked { display: flex; gap: var(--sp-2); align-items: flex-start; font-size: var(--fs-14); color: var(--text-2); }
+.worked b { color: var(--text); font-weight: var(--fw-semibold); }
+.worked svg.i { color: var(--text-3); margin-top: 1px; }
+.attach { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-14); font-weight: var(--fw-semibold); color: var(--accent-text); text-decoration: none; }
+
+/* Problem banner: only when something is wrong. Healthy shows nothing; the stamp is for offline. */
+.banner { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; border-radius: var(--r-l); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); }
+.banner.warn { background: var(--warning-soft); color: var(--warning-text); }
+.banner.error { background: var(--danger-soft); color: var(--danger-text); }
+.banner b { display: block; font-size: var(--fs-14); font-weight: var(--fw-semibold); }
+.banner span { font-size: var(--fs-14); }
+.stamp { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-3); }
+.stamp::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+.stamp.off::before { background: var(--text-3); }
+
+/* Empty state: frame kept, one sentence, plain glyph */
+.empty { border: 1.5px dashed var(--line-strong); border-radius: var(--r-l); padding: var(--sp-8) var(--sp-5); text-align: center; display: grid; justify-items: center; gap: var(--sp-2); }
+.empty svg.i { width: 28px; height: 28px; margin-bottom: var(--sp-1); }
+.empty.calm svg.i { color: var(--success-text); }
+.empty.broken { border-color: color-mix(in srgb, var(--danger) 45%, var(--line-strong)); }
+.empty.broken svg.i { color: var(--danger-text); }
+.empty p { color: var(--text-2); font-size: var(--fs-14); max-width: 32ch; }
+.empty .btn { margin-top: var(--sp-2); }
+
+/* Bottom sheet (floats) */
+.sheet { background: var(--surface); border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: var(--shadow-float); padding: var(--sp-3) var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-4); }
+.sheet .grab { width: 40px; height: 5px; border-radius: var(--r-pill); background: var(--line-strong); justify-self: center; }
+.sheet .acts { display: grid; gap: var(--sp-2); }
+.sheet-stage { background: color-mix(in srgb, var(--text) 30%, var(--bg)); border-radius: var(--r-l); padding: var(--sp-10) var(--sp-3) 0; display: flex; align-items: flex-end; }
+.sheet-stage .sheet { width: 100%; }
+.option { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; font-size: var(--fs-16); }
+.option span:nth-child(2) { flex: 1; }
+.option svg.i { color: var(--accent-text); }
+.addlist { display: grid; }
+.addrow { display: grid; grid-template-columns: 22px minmax(0, 1fr) 20px; gap: var(--sp-3); align-items: center; min-height: 56px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.addrow:first-child { border-top: 0; }
+.addrow svg.i { color: var(--text-2); }
+.addrow svg.chev { color: var(--text-3); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+.cal small { font-size: var(--fs-12); color: var(--text-3); padding: var(--sp-2) 0; }
+.cal span { min-height: 44px; display: grid; place-items: center; }
+.cal .today { color: var(--accent-text); font-weight: var(--fw-semibold); }
+.cal .on { background: var(--text); color: var(--surface); border-radius: var(--r-pill); width: 40px; height: 40px; min-height: 0; justify-self: center; align-self: center; }
+
+/* Import progress */
+.import { display: grid; gap: var(--sp-3); }
+.track { height: 8px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; }
+.track i { display: block; height: 100%; width: 62%; border-radius: inherit; background: var(--accent); }
+.found { display: grid; gap: 6px; }
+.found div { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-14); color: var(--text-2); }
+.found svg.i { color: var(--success-text); }
+
+/* Loading: final layout with flat bars, no shimmer */
+.skel { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--sp-3); align-items: start; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.skel:first-child { border-top: 0; }
+.skel i { display: block; border-radius: var(--r-pill); background: var(--surface-3); }
+.skel .dot { width: 28px; height: 28px; border-radius: 50%; }
+.skel .lines { display: grid; gap: 10px; padding-top: 3px; }
+
+/* Tab bar */
+.tabbar { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 1px solid var(--line); padding: 6px var(--sp-2) calc(6px + env(safe-area-inset-bottom)); }
+.tabbar button { border: 0; background: none; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px 0; color: var(--text-3); font-size: var(--fs-12); font-weight: var(--fw-medium); position: relative; }
+.tabbar button svg.i { width: 56px; height: 32px; padding: 6px 18px; box-sizing: border-box; border-radius: var(--r-pill); }
+.tabbar button[aria-current="page"] { color: var(--text); font-weight: var(--fw-semibold); }
+.tabbar button[aria-current="page"] svg.i { color: var(--accent-text); background: var(--accent-soft); stroke-width: 2.2; }
+.tabbar .add .fill { width: 48px; height: 48px; border-radius: var(--r-pill); background: var(--accent); display: grid; place-items: center; }
+.tabbar .add .fill svg.i { width: 28px; height: 28px; padding: 0; color: var(--on-accent); background: none; stroke-width: 2.2; }
+.tabbar .count { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: var(--fw-semibold); display: grid; place-items: center; }
+
+/* Toast (floats) */
+.toast { display: inline-flex; align-items: center; gap: var(--sp-3); background: var(--text); color: var(--surface); border-radius: var(--r-pill); padding: 8px 8px 8px var(--sp-4); box-shadow: var(--shadow-float); font-size: var(--fs-14); font-weight: var(--fw-medium); }
+.toast button { border: 0; background: color-mix(in srgb, var(--surface) 18%, transparent); color: inherit; font-weight: var(--fw-semibold); border-radius: var(--r-pill); padding: 6px 14px; }
+.toast-live { position: fixed; left: 50%; bottom: var(--sp-6); z-index: 50; transform: translate(-50%, 0); opacity: 1; transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-base) ease; }
+.toast-live[data-hidden] { transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition-duration: 160ms; }
+
+/* Phone frame (Today) */
+.phone-wrap { display: grid; gap: var(--sp-3); justify-items: center; }
+.phone { width: 375px; max-width: 100%; border-radius: 44px; background: var(--bg); box-shadow: 0 0 0 10px var(--surface-3); overflow: hidden; display: flex; flex-direction: column; height: 812px; }
+.phone .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-6) var(--sp-4) var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-6); scrollbar-width: none; }
+.phone .scroll > * { flex-shrink: 0; }
+.p-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-3); }
+.p-top .actions { display: flex; gap: var(--sp-2); }
+.finding { font-size: var(--fs-18); font-weight: var(--fw-medium); line-height: 1.4; color: var(--text); margin-top: var(--sp-3); }
+.finding em { font-style: normal; color: var(--danger-text); font-weight: var(--fw-semibold); }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 01-7.1-7.1l8.5-8.5a3.3 3.3 0 014.7 4.7l-8.5 8.5a1.7 1.7 0 01-2.4-2.4l7.8-7.8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5M12 16h.01"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 014.8.8c0 1.7-2.4 2.2-2.4 3.7M12 16.5h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0014.5 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5.5h13v13a2 2 0 002 2H6a2 2 0 01-2-2z"/><path d="M17 9h3v9.5a2 2 0 01-2 2M7.5 9h6M7.5 12.5h6M7.5 16h4"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5l2.6-7.2A2 2 0 018 5h8a2 2 0 011.9 1.3l2.6 7.2V18a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 013-3h13M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 01-3 3H4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-unplug" viewBox="0 0 24 24"><path d="M3 3l18 18M9.5 4.5V8M14.5 4.5V8M7 8h8.5M17 8v3.5a5 5 0 01-1.2 3.2M7 8v3.5a5 5 0 005 5v3"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L15 9M14 4v3M19 9h-3M17.5 5.5l-2 2M10 4.5l.5 1.5M19.5 13l-1.5-.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="doc">
+  <nav class="toc" aria-label="Sections">
+    <b>Foundations</b>
+    <a href="#type">Typography</a>
+    <a href="#colour">Colour</a>
+    <a href="#contrast">Contrast</a>
+    <a href="#space">Spacing and shape</a>
+    <a href="#surfaces">Surfaces</a>
+    <a href="#motion">Motion</a>
+    <a href="#avoid">What we never do</a>
+    <b>Components</b>
+    <a href="#buttons">Buttons</a>
+    <a href="#inputs">Inputs and toggles</a>
+    <a href="#children">Children and filters</a>
+    <a href="#status">Status</a>
+    <a href="#lists">Tasks, questions, tomorrow</a>
+    <a href="#upcoming">Events and updates</a>
+    <a href="#trust">Source and changes</a>
+    <a href="#states">Sheets and states</a>
+    <a href="#nav">Navigation</a>
+    <b>Screens</b>
+    <a href="#today">Today</a>
+  </nav>
+
+  <main>
+    <header class="doc-head">
+      <div>
+        <h1 class="t-title-1">School Tracker design system</h1>
+        <p class="t-body c-2">Tokens, components and the Today screen for the mobile app. Light mode is the primary theme. Behaviour and wording rules are in <code>docs/UX.md</code>. Version 0.4, 15 November 2026.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Theme" id="themebar">
+        <button class="press" data-theme-btn="light" aria-pressed="true"><svg class="i s"><use href="#i-sun"/></svg>Light</button>
+        <button class="press" data-theme-btn="dark" aria-pressed="false"><svg class="i s"><use href="#i-moon"/></svg>Dark</button>
+      </div>
+    </header>
+
+    <section class="sec" id="type">
+      <h2 class="t-title-2">Typography</h2>
+      <p class="t-body c-2">Urbanist, four weights. Titles are bold and labels semibold, so a heading always outweighs the rows and buttons under it. Figures use tabular numbers. Nothing in the app goes above 28px: this is a tool, not a poster.</p>
+      <div class="panel">
+        <div class="type-row"><span class="spec">Title 1</span><span class="t-title-1">Today</span><span class="spec">28 / 700 / 1.15</span></div>
+        <div class="type-row"><span class="spec">Title 2</span><span class="t-title-2">Sports day</span><span class="spec">24 / 700 / 1.2</span></div>
+        <div class="type-row"><span class="spec">Title 3</span><span class="t-title-3">Needs doing</span><span class="spec">20 / 700 / 1.25</span></div>
+        <div class="type-row"><span class="spec">Headline</span><span class="t-headline">Oakfield Primary</span><span class="spec">18 / 600 / 1.3</span></div>
+        <div class="type-row"><span class="spec">Lead</span><span class="t-lead">The museum trip payment is overdue. Pack Maya's sports kit tonight.</span><span class="spec">18 / 500 / 1.4</span></div>
+        <div class="type-row"><span class="spec">Body strong</span><span class="t-body-strong">Return the trip consent form</span><span class="spec">16 / 600 / 1.35</span></div>
+        <div class="type-row"><span class="spec">Body</span><span class="t-body">The trip has moved to Wednesday. Please bring a packed lunch and a waterproof coat.</span><span class="spec">16 / 400 / 1.5</span></div>
+        <div class="type-row"><span class="spec">Callout</span><span class="t-callout c-3">Due Thursday · Maya · Oakfield Primary</span><span class="spec">14 / 400 / 1.45</span></div>
+        <div class="type-row"><span class="spec">Label</span><span class="t-label">Child</span><span class="spec">14 / 600 / 1.3</span></div>
+        <div class="type-row"><span class="spec">Footnote</span><span class="t-footnote c-3">Checked 2 min ago</span><span class="spec">12 / 500 / 1.35</span></div>
+      </div>
+      <div class="weights" style="margin-top:var(--sp-4)">
+        <div class="weight"><div class="big" style="font-weight:400">Aa</div><div class="t-label">Regular 400</div><div class="t-callout c-3">Body, lead, meta</div></div>
+        <div class="weight"><div class="big" style="font-weight:500">Aa</div><div class="t-label">Medium 500</div><div class="t-callout c-3">Lead sentence, meta words, pack items</div></div>
+        <div class="weight"><div class="big" style="font-weight:600">Aa</div><div class="t-label">Semibold 600</div><div class="t-callout c-3">Task and event titles, labels, buttons, times</div></div>
+        <div class="weight"><div class="big" style="font-weight:700">Aa</div><div class="t-label">Bold 700</div><div class="t-callout c-3">Titles 1 to 3 only</div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="colour">
+      <h2 class="t-title-2">Colour</h2>
+      <p class="t-body c-2">One blue does three jobs: the main action, what is selected, and any question the app needs you to answer. Red, amber and green appear only when a state needs a signal, and always with a word. Children get pale identity tints that never mean status. No violet, no gradient, no second accent.</p>
+      <div class="panel"><h3 class="t-title-3">Neutrals</h3><div class="swatches" data-swatches="bg surface surface-2 surface-3 line line-strong edge control text text-2 text-3"></div></div>
+      <div class="panel"><h3 class="t-title-3">Accent</h3><div class="swatches" data-swatches="accent accent-text accent-soft"></div></div>
+      <div class="panel"><h3 class="t-title-3">Status</h3><div class="swatches" data-swatches="danger danger-text danger-soft warning-text warning-soft success success-text success-soft"></div>
+        <p class="note">Red = overdue or broken. Amber = slow, or the highlighted words in an email. Green = done or healthy. One red mark per item at most.</p></div>
+      <div class="panel"><h3 class="t-title-3">Children</h3><div class="swatches" data-swatches="child-1 child-2 child-3 child-4 child-5 child-6"></div>
+        <p class="note">Assigned in this order so neighbouring children are at least 60° apart on the colour wheel. Shown only as a pale avatar with the initial in the full hue, always beside the name.</p></div>
+    </section>
+
+    <section class="sec" id="contrast">
+      <h2 class="t-title-2">Contrast</h2>
+      <p class="t-body c-2">Checked live against the current theme. Every pair that carries words must reach 4.5:1. A control with no words (a check ring, a pack box, an input border) must reach 3:1. The last two rows check that the thin card edge shows against the card and the ground.</p>
+      <div class="panel" style="overflow-x:auto"><table class="ctable"><thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>AA</th></tr></thead><tbody id="contrast-body"></tbody></table></div>
+    </section>
+
+    <section class="sec" id="space">
+      <h2 class="t-title-2">Spacing and shape</h2>
+      <p class="t-body c-2">A 4-point grid with 16px screen margins. A soft shape language chosen once: cards at 20, wells at 12, every control fully round.</p>
+      <div class="grid-2">
+        <div class="panel"><h3 class="t-title-3">Spacing</h3><div id="space-list"></div></div>
+        <div class="panel"><h3 class="t-title-3">Radius</h3>
+          <div class="row-wrap" style="gap:var(--sp-5)">
+            <div><div class="radius-demo" style="border-radius:var(--r-s)"></div><p class="spec" style="margin-top:6px">12 · wells, inputs</p></div>
+            <div><div class="radius-demo" style="border-radius:var(--r-l)"></div><p class="spec" style="margin-top:6px">20 · cards, fields</p></div>
+            <div><div class="radius-demo" style="border-radius:var(--r-pill); width:120px"></div><p class="spec" style="margin-top:6px">pill · every control</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="surfaces">
+      <h2 class="t-title-2">Surfaces</h2>
+      <p class="t-body c-2">Things at rest are separated by a step in tone, never by a shadow or a coloured edge. Only what floats over the screen casts a shadow. A white card on the pale ground has a thin edge so it holds its shape. Each section is a bold heading on the ground with its card 8px under it, and sections sit 24px apart, so the eye finds the blocks before it reads a word.</p>
+      <div class="grid-3">
+        <div class="elev-demo" style="background:var(--surface); border:1px solid var(--edge)"><span class="t-label">Card</span><span class="spec">white, thin edge, flat</span></div>
+        <div class="elev-demo" style="background:var(--accent-soft)"><span class="t-label">Question</span><span class="spec">the only filled blue area</span></div>
+        <div class="elev-demo" style="background:var(--surface); box-shadow:var(--shadow-float)"><span class="t-label">Floating</span><span class="spec">toast, sheet, menu only</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="motion">
+      <h2 class="t-title-2">Motion</h2>
+      <p class="t-body c-2">Motion confirms a touch and nothing else. Nothing performs an entrance, nothing shimmers, nothing lifts on hover.</p>
+      <div class="panel">
+        <table class="ctable">
+          <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>--dur-press</code></td><td class="num">120ms ease-out</td><td>Press: scale to .97</td></tr>
+            <tr><td><code>--dur-fast</code></td><td class="num">160ms</td><td>Colour changes, tick fill, toast leaving</td></tr>
+            <tr><td><code>--dur-base</code></td><td class="num">220ms ease-out</td><td>Switches, tick mark</td></tr>
+            <tr><td><code>--dur-slow</code></td><td class="num">280ms ease-out</td><td>Toast and sheet arriving</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="avoid">
+      <h2 class="t-title-2">What we never do</h2>
+      <p class="t-body c-2">These are the habits of generated interfaces. None of them carries information, so each is replaced by structure: order, size, a tone step, or a word.</p>
+      <div class="panel">
+        <table class="ctable">
+          <thead><tr><th>Never</th><th>Instead</th></tr></thead>
+          <tbody>
+            <tr><td>A coloured bar down one side of a card or quote</td><td>Put urgent items first and say why in red words ("Overdue · was due Mon")</td></tr>
+            <tr><td>Gradients, glows, coloured shadows under buttons</td><td>Flat fills</td></tr>
+            <tr><td>A soft shadow under every card</td><td>White card with a thin edge on the pale ground; shadows only on toasts and sheets</td></tr>
+            <tr><td>Icons sitting in tinted circles or squares</td><td>A plain outline icon beside its words, or no icon</td></tr>
+            <tr><td>A greeting banner ("Good morning!") with stat tiles</td><td>The title "Today" and one sentence naming what matters most</td></tr>
+            <tr><td>A status pill on every row</td><td>Timing as words on the meta line; colour only on the exception</td></tr>
+            <tr><td>Every row as its own floating card</td><td>One card per list, rows split by a quiet rule</td></tr>
+            <tr><td>Violet or indigo as a status colour</td><td>The one blue for questions; red, amber, green for state</td></tr>
+            <tr><td>Tiny uppercase tracked labels ("WED", "OVERDUE")</td><td>Sentence case at 12px or more</td></tr>
+            <tr><td>A green "all good" banner every day</td><td>Nothing when healthy; banners only when something is wrong</td></tr>
+            <tr><td>A floating + button over the list</td><td>A filled Add button in the middle of the tab bar, part of the bar</td></tr>
+            <tr><td>Shimmering loading skeletons</td><td>The final layout with flat grey bars</td></tr>
+            <tr><td>Emoji in titles, labels or empty states</td><td>Words</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="buttons">
+      <h2 class="t-title-2">Buttons</h2>
+      <p class="t-body c-2">Fully round, flat, named for what they do. One filled button per screen: it is the action the screen exists for, so nothing else competes with it. Touch target 44px or more.</p>
+      <div class="panel">
+        <h3 class="t-title-3">Variants</h3>
+        <div class="row-wrap">
+          <button class="btn primary press">Mark as done</button>
+          <button class="btn secondary press">Edit</button>
+          <button class="btn soft press"><svg class="i"><use href="#i-plus"/></svg>Add task</button>
+          <button class="btn ghost press">View email</button>
+          <button class="btn danger press">Disconnect</button>
+          <button class="btn danger-soft press">Not relevant</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="t-title-3">Sizes and states</h3>
+        <div class="row-wrap">
+          <button class="btn primary lg press">Large 56</button>
+          <button class="btn primary press">Default 48</button>
+          <button class="btn primary sm press">Small 36</button>
+          <button class="btn primary press" disabled>Disabled</button>
+          <button class="btn primary press" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Connecting…</button>
+        </div>
+        <h3 class="t-title-3" style="margin-top:var(--sp-6)">Icon buttons</h3>
+        <div class="row-wrap">
+          <button class="ibtn on-surface press" aria-label="History"><svg class="i"><use href="#i-clock"/></svg></button>
+          <button class="ibtn on-surface press" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+          <span class="t-callout c-3">Quiet round fills in a screen header. Adding lives in the tab bar, not here.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="inputs">
+      <h2 class="t-title-2">Inputs and toggles</h2>
+      <div class="grid-2">
+        <div class="panel" style="display:grid; gap:var(--sp-5)">
+          <div class="field"><label for="f1">Child's name</label><input class="input" id="f1" placeholder="e.g. Maya"><span class="help">Only you and your co-parent see this.</span></div>
+          <div class="field"><label for="f2">School email domain</label><input class="input invalid" id="f2" value="oakfield" aria-invalid="true" aria-describedby="f2e"><span class="err" id="f2e"><svg class="i s"><use href="#i-alert"/></svg>Enter a full domain, like oakfield.sch.uk</span></div>
+          <div class="search"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Search history" aria-label="Search history"></div>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">Reminders</h3>
+          <div class="setting"><div><div class="t-body-strong">Morning briefing</div><div class="t-callout c-3">School days at 07:00</div></div><button class="switch press" role="switch" aria-checked="true" aria-label="Morning briefing"><i></i></button></div>
+          <div class="setting"><div><div class="t-body-strong">For tomorrow</div><div class="t-callout c-3">19:00, only when there's something to pack</div></div><button class="switch press" role="switch" aria-checked="true" aria-label="For tomorrow"><i></i></button></div>
+          <div class="setting"><div><div class="t-body-strong">New school updates</div><div class="t-callout c-3">Off by default</div></div><button class="switch press" role="switch" aria-checked="false" aria-label="New school updates"><i></i></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="children">
+      <h2 class="t-title-2">Children and filters</h2>
+      <div class="panel" style="display:grid; gap:var(--sp-6)">
+        <div>
+          <h3 class="t-title-3">Child filter</h3>
+          <div class="chips" role="group" aria-label="Filter by child">
+            <button class="chip plain press" aria-pressed="true">Everyone</button>
+            <button class="chip press" aria-pressed="false"><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya</button>
+            <button class="chip press" aria-pressed="false"><span class="avatar sm" style="--c:var(--child-2)">L</span>Leo</button>
+            <button class="chip press" aria-pressed="false"><span class="avatar sm" style="--c:var(--child-3)">S</span>Sami</button>
+          </div>
+          <p class="note">Selected is solid ink, not the child's colour, so the filter never competes with status.</p>
+        </div>
+        <div>
+          <h3 class="t-title-3">Avatars</h3>
+          <div class="row-wrap">
+            <span class="avatar lg" style="--c:var(--child-1)">M</span>
+            <span class="avatar" style="--c:var(--child-2)">L</span>
+            <span class="avatar" style="--c:var(--child-3)">S</span>
+            <span class="avatar" style="--c:var(--child-4)">A</span>
+            <span class="avatar" style="--c:var(--child-5)">R</span>
+            <span class="avatar" style="--c:var(--child-6)">J</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="t-title-3">Segmented control</h3>
+          <div class="seg" role="group" aria-label="View"><button class="press" aria-pressed="true">This week</button><button class="press" aria-pressed="false">Next week</button><button class="press" aria-pressed="false">Later</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="status">
+      <h2 class="t-title-2">Status</h2>
+      <p class="t-body c-2">Inside a list, timing is plain words on the meta line and only the exception gets colour. Pills are for places where items of mixed state sit together: History, Review, item detail.</p>
+      <div class="panel" style="display:grid; gap:var(--sp-5)">
+        <div>
+          <h3 class="t-title-3">Timing words</h3>
+          <div class="row-wrap" style="gap:var(--sp-5)">
+            <span class="when overdue"><svg class="i s"><use href="#i-alert"/></svg>Overdue · was due Mon</span>
+            <span class="when today">Due today</span>
+            <span class="when today">By 9:00</span>
+            <span class="when c-3">Thu 6 Nov</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="t-title-3">Pills</h3>
+          <div class="row-wrap">
+            <span class="badge overdue"><svg class="i"><use href="#i-alert"/></svg>Overdue</span>
+            <span class="badge today"><svg class="i"><use href="#i-clock"/></svg>Due today</span>
+            <span class="badge done"><svg class="i"><use href="#i-check"/></svg>Done</span>
+            <span class="badge done"><svg class="i"><use href="#i-check"/></svg>Done late</span>
+            <span class="badge ask"><svg class="i"><use href="#i-help"/></svg>Needs your answer</span>
+            <span class="badge neutral"><svg class="i"><use href="#i-refresh"/></svg>Updated</span>
+            <span class="badge neutral"><svg class="i"><use href="#i-x"/></svg>Cancelled</span>
+            <span class="badge neutral">Dismissed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="lists">
+      <h2 class="t-title-2">Tasks, questions, tomorrow</h2>
+      <p class="t-body c-2">Three blocks, three different shapes, so they never read as the same thing. Things to do sit in a white card under a bold heading. A question sits in a blue field with a question mark and is answered in place. Tomorrow is a white card laid out as a timetable, time on the left, with a bag to pack under each event.</p>
+      <div class="grid-2">
+        <div>
+          <div class="section">
+            <div class="section-h"><h3 class="t-title-3">Needs doing</h3><span class="t-callout c-2 num">3 left</span></div>
+            <div class="tasklist">
+            <div class="task can-dismiss is-overdue">
+              <button class="check press" role="checkbox" aria-checked="false" aria-label="Complete: Pay for the museum trip"><svg class="i"><use href="#i-check"/></svg></button>
+              <div class="body"><span class="title">Pay for the museum trip</span>
+                <div class="meta"><span class="when overdue"><svg class="i"><use href="#i-alert"/></svg>Overdue · was due Mon</span><span><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya</span></div></div>
+              <button class="dismiss press" aria-label="Dismiss Pay for the museum trip, not relevant"><svg class="i"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="task">
+              <button class="check press" role="checkbox" aria-checked="false" aria-label="Complete: Return the swimming consent form"><svg class="i"><use href="#i-check"/></svg></button>
+              <div class="body"><span class="title">Return the swimming consent form</span>
+                <div class="meta"><span class="when today">Due today</span><span><span class="avatar sm" style="--c:var(--child-2)">L</span>Leo</span><span><svg class="i"><use href="#i-clip"/></svg>PDF</span></div></div>
+            </div>
+            <div class="task">
+              <button class="check press" role="checkbox" aria-checked="false" aria-label="Complete: Pack lunch"><svg class="i"><use href="#i-check"/></svg></button>
+              <div class="body"><span class="title">Pack lunch</span>
+                <div class="meta"><span><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya</span><span><svg class="i"><use href="#i-repeat"/></svg>School days, not Wed</span></div></div>
+            </div>
+            <div class="task is-done">
+              <button class="check press" role="checkbox" aria-checked="true" aria-label="Completed: Sign reading record"><svg class="i"><use href="#i-check"/></svg></button>
+              <div class="body"><span class="title">Sign reading record</span>
+                <div class="meta"><span>Done by Sam · 8:12</span><span><span class="avatar sm" style="--c:var(--child-2)">L</span>Leo</span></div></div>
+            </div>
+            </div>
+          </div>
+          <p class="note">Order is the priority: overdue, then due today, then routines, then done. Only an overdue row has colour: its ring and its timing words are red. Every other open ring is the 3:1 control grey, so the place to tap is plain at a glance. A bare x at the end of an open row dismisses it (not relevant); Undo is in the toast.</p>
+        </div>
+        <div style="display:grid; gap:var(--sp-4)">
+          <div class="ask">
+            <div><div class="q"><svg class="i"><use href="#i-help"/></svg>Costume for the Year 3 play: Maya or Leo?</div><div class="ctx">Needed tomorrow · Oakfield Primary</div></div>
+            <div class="answers">
+              <button class="chip press"><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya</button>
+              <button class="chip press"><span class="avatar sm" style="--c:var(--child-2)">L</span>Leo</button>
+              <button class="btn ghost press">Not for us</button>
+            </div>
+          </div>
+          <div class="section">
+          <div class="section-h"><h3 class="t-title-3">For tomorrow</h3><span class="t-callout c-2">Wed 5 Nov</span></div>
+          <div class="tomorrow">
+            <div class="slot">
+              <div class="time num">9:00</div>
+              <div class="what">
+                <div class="t-body-strong">Sports day</div>
+                <div class="t-callout c-2">Whole school · field behind the hall</div>
+                <div class="bag">
+                  <div class="bag-h"><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya's bag</div>
+                  <div class="pack">
+                    <button class="packitem press" aria-pressed="true"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Trainers</button>
+                    <button class="packitem press" aria-pressed="false"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Water bottle</button>
+                    <button class="packitem press" aria-pressed="false"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Sun hat</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slot">
+              <div class="time num">All<small>day</small></div>
+              <div class="what"><div class="t-body-strong">Non-uniform day</div><div class="t-callout c-2">£1 donation · Leo</div></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="upcoming">
+      <h2 class="t-title-2">Events and updates</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3 class="t-title-3">Next week</h3>
+          <div>
+            <div class="event">
+              <div class="datebox"><small>Tue</small><b>11</b></div>
+              <div><div class="t-body-strong">Parents' evening</div><div class="t-callout c-3 num">17:30 – 19:00 · book a slot by Fri</div></div>
+              <span class="avatar sm" style="--c:var(--child-1)">M</span>
+            </div>
+            <div class="event">
+              <div class="datebox"><small>Wed</small><b>12</b></div>
+              <div><div class="t-body-strong">Museum trip</div><div class="t-callout c-3 num"><span class="was">Tue 11</span> · moved to Wed, 8:30</div>
+                <div class="prep"><span class="badge neutral"><svg class="i"><use href="#i-refresh"/></svg>Updated</span></div></div>
+              <span class="avatar sm" style="--c:var(--child-1)">M</span>
+            </div>
+            <div class="event is-cancelled">
+              <div class="datebox"><small>Fri</small><b>14</b></div>
+              <div><div class="t-body-strong">Year 4 swimming</div><div class="prep"><span class="badge neutral"><svg class="i"><use href="#i-x"/></svg>Cancelled</span>Pool closed</div></div>
+              <span class="avatar sm" style="--c:var(--child-2)">L</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">School updates</h3>
+          <div>
+            <div class="update"><div class="from"><svg class="i s"><use href="#i-mail"/></svg>Oakfield Primary · Mon</div><div class="t-body-strong">Weekly newsletter</div><p>New lunch menu from Monday. Parents' evening bookings open 15 Nov.</p></div>
+            <div class="update"><div class="from"><svg class="i s"><use href="#i-mail"/></svg>Year 4 team · Fri</div><div class="t-body-strong">Spelling list for this half term</div><p>Ten words a week, tested on Fridays.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="trust">
+      <h2 class="t-title-2">Source and changes</h2>
+      <p class="t-body c-2">Every imported item shows the email's own words. Anything the app worked out for itself is stated as such, in a sentence, not dressed as a fact.</p>
+      <div class="grid-2">
+        <div class="panel source">
+          <div class="source-h"><svg class="i"><use href="#i-mail"/></svg><div><div class="t-label" style="color:var(--text)">Oakfield Primary Office</div><div class="t-footnote c-3">Mon 3 Nov, 16:42</div></div></div>
+          <div class="quote">Year 4 consent forms for the museum trip must be <mark>returned by Thursday</mark>. Payment of £12 can be made on ParentPay.</div>
+          <div class="row-wrap" style="gap:var(--sp-5)"><a class="attach" href="#trust"><svg class="i s"><use href="#i-clip"/></svg>Trip letter.pdf, page 1</a><a class="attach" href="#trust"><svg class="i s"><use href="#i-link"/></svg>Open ParentPay</a></div>
+          <div class="row-wrap" style="gap:var(--sp-2)"><button class="btn secondary sm press">Wrong child</button><button class="btn secondary sm press">Wrong date</button><button class="btn danger-soft sm press">Not relevant</button></div>
+        </div>
+        <div class="panel source">
+          <div class="quote">Costumes are needed for the Year 3 play <mark>next Friday</mark>.</div>
+          <div class="worked"><svg class="i s"><use href="#i-wand"/></svg><span><b>Worked out:</b> "next Friday" is Fri 14 Nov, from the email's date.</span></div>
+          <div class="worked"><svg class="i s"><use href="#i-wand"/></svg><span><b>Worked out:</b> Leo, because Leo is the child in Year 3.</span></div>
+          <p class="note" style="margin:0">Quoted words sit on a grey well. The app's own reasoning is a plain sentence that starts "Worked out".</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="states">
+      <h2 class="t-title-2">Sheets and states</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3 class="t-title-3">After opening a link</h3>
+          <div class="sheet-stage"><div class="sheet" role="dialog" aria-label="Did you finish this?">
+            <span class="grab"></span>
+            <div><div class="t-title-3">Did you finish this?</div><div class="t-callout c-2" style="margin-top:var(--sp-1)">Pay for the museum trip · Maya</div></div>
+            <div class="acts"><button class="btn primary block press">Yes, mark done</button><button class="btn secondary block press">Not yet</button></div>
+          </div></div>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">Destructive confirmation</h3>
+          <div class="sheet-stage"><div class="sheet" role="dialog" aria-label="Disconnect inbox?">
+            <span class="grab"></span>
+            <div><div class="t-title-3">Disconnect sam@example.com?</div><p class="t-callout c-2" style="margin-top:var(--sp-1)">New school emails from this inbox will stop arriving. Items already found stay.</p></div>
+            <div class="acts"><button class="btn danger block press">Disconnect</button><button class="btn secondary block press">Keep connected</button></div>
+          </div></div>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">Quick edit: child</h3>
+          <div class="sheet-stage"><div class="sheet" role="dialog" aria-label="Who is this for?">
+            <span class="grab"></span>
+            <div><div class="t-title-3">Who is this for?</div><div class="t-callout c-2" style="margin-top:var(--sp-1)">Return the swimming consent form</div></div>
+            <div>
+              <div class="option"><span class="avatar" style="--c:var(--child-1)">M</span><span>Maya</span></div>
+              <div class="option"><span class="avatar" style="--c:var(--child-2)">L</span><span>Leo</span><svg class="i"><use href="#i-check"/></svg></div>
+              <div class="option"><span>Whole family</span></div>
+            </div>
+            <div class="acts"><button class="btn primary block press">Save</button><button class="btn secondary block press">Cancel</button></div>
+          </div></div>
+          <p class="note">Full-width rows, not chips, so they hold up at 200% text. Ticking nobody means the whole family.</p>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">Quick edit: date</h3>
+          <div class="sheet-stage"><div class="sheet" role="dialog" aria-label="Choose a date">
+            <span class="grab"></span>
+            <div><div class="t-title-3">Choose a date</div><div class="t-callout c-2" style="margin-top:var(--sp-1)">Return the swimming consent form</div></div>
+            <div>
+              <div class="t-headline" style="text-align:center">November 2026</div>
+              <div class="cal">
+                <small>M</small><small>T</small><small>W</small><small>T</small><small>F</small><small>S</small><small>S</small>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span>1</span>
+                <span>2</span><span>3</span><span>4</span><span>5</span><span class="today">6</span><span>7</span><span>8</span>
+                <span>9</span><span class="on">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+              </div>
+            </div>
+            <div class="acts"><button class="btn primary block press">Save</button><button class="btn secondary block press">Cancel</button></div>
+          </div></div>
+          <p class="note">Monday first. The chosen day is solid ink, as a selected chip; today is blue and bold. Every day is a 44pt target.</p>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">Add</h3>
+          <div class="sheet-stage"><div class="sheet" role="dialog" aria-label="What would you like to add?">
+            <span class="grab"></span>
+            <div class="t-title-3">What would you like to add?</div>
+            <div class="addlist">
+              <div class="addrow"><svg class="i"><use href="#i-clip"/></svg><div><div class="t-body-strong">Add a file or PDF</div><div class="t-callout c-3">Coming soon</div></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+              <div class="addrow"><svg class="i"><use href="#i-news"/></svg><div><div class="t-body-strong">Paste text</div><div class="t-callout c-3">Coming soon</div></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+              <div class="addrow"><svg class="i"><use href="#i-check"/></svg><div><div class="t-body-strong">Task</div><div class="t-callout c-3">Something to do, with or without a deadline</div></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+              <div class="addrow"><svg class="i"><use href="#i-clock"/></svg><div><div class="t-body-strong">Event</div><div class="t-callout c-3">Something on a day, and what to bring</div></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+              <div class="addrow"><svg class="i"><use href="#i-repeat"/></svg><div><div class="t-body-strong">Routine</div><div class="t-callout c-3">Coming soon</div></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+            </div>
+            <div class="acts"><button class="btn secondary block press">Cancel</button></div>
+          </div></div>
+          <p class="note">Opened by Add in the tab bar. Plain icons beside full-width rows, split by a quiet rule. A choice that isn't built yet says "Coming soon" and opens a screen that says so.</p>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">Connection</h3>
+          <div style="display:grid; gap:var(--sp-3)">
+            <span class="stamp">2 inboxes · checked 2 min ago</span>
+            <div class="banner warn"><svg class="i"><use href="#i-refresh"/></svg><div><b>Outlook is slow to respond</b><span>Last good check 3 hours ago</span></div><button class="btn sm secondary press">Retry</button></div>
+            <div class="banner error"><svg class="i"><use href="#i-unplug"/></svg><div><b>Gmail disconnected</b><span>Last good check yesterday, 18:04</span></div><button class="btn sm danger press">Reconnect</button></div>
+          </div>
+          <p class="note">Healthy shows nothing on Today. A banner appears only when something is wrong; the stamp is for offline.</p>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">First import</h3>
+          <div class="import">
+            <div class="t-body-strong">Checking your school emails</div>
+            <div class="track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Import progress"><i></i></div>
+            <div class="t-callout c-3 num">48 of 77 emails checked · 12 items found</div>
+            <div class="found">
+              <div><svg class="i s"><use href="#i-check"/></svg>Sports day, Wed 5 Nov</div>
+              <div><svg class="i s"><use href="#i-check"/></svg>Swimming consent form, due Tue</div>
+              <div><svg class="i s"><use href="#i-check"/></svg>Museum trip payment</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="t-title-3">Loading</h3>
+          <div aria-hidden="true">
+            <div class="skel"><i class="dot"></i><div class="lines"><i style="height:14px;width:70%"></i><i style="height:10px;width:42%"></i></div></div>
+            <div class="skel"><i class="dot"></i><div class="lines"><i style="height:14px;width:56%"></i><i style="height:10px;width:30%"></i></div></div>
+          </div>
+          <p class="note">The final layout with flat bars at the real text height. Nothing moves.</p>
+          <div style="margin-top:var(--sp-3)"><span class="stamp off">Offline · last updated 08:10</span></div>
+        </div>
+        <div style="display:grid; gap:var(--sp-4)">
+          <div class="empty calm"><svg class="i"><use href="#i-check"/></svg><div class="t-headline">Nothing due today</div><p>Both inboxes checked 2 min ago.</p></div>
+          <div class="empty broken"><svg class="i"><use href="#i-unplug"/></svg><div class="t-headline">We can't check Gmail</div><p>Today may be missing items until you reconnect.</p><button class="btn primary press">Reconnect Gmail</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="nav">
+      <h2 class="t-title-2">Navigation</h2>
+      <div class="grid-2">
+        <div class="panel" style="padding:0; overflow:hidden">
+          <nav class="tabbar" aria-label="Main">
+            <button class="press" aria-current="page"><svg class="i"><use href="#i-sun"/></svg>Today</button>
+            <button class="press"><svg class="i"><use href="#i-list"/></svg>Upcoming</button>
+            <button class="press add" aria-label="Add" aria-haspopup="dialog"><span class="fill"><svg class="i"><use href="#i-plus"/></svg></span></button>
+            <button class="press"><svg class="i"><use href="#i-news"/></svg>Updates</button>
+            <button class="press"><svg class="i"><use href="#i-inbox"/></svg>Review<span class="count num" aria-label="2 questions">2</span></button>
+          </nav>
+        </div>
+        <div class="panel">
+          <div class="toast"><svg class="i s"><use href="#i-check"/></svg>Marked as done<button class="press">Undo</button></div>
+          <div style="margin-top:var(--sp-4)"><button class="btn soft sm press" id="show-toast">Show toast</button></div>
+          <p class="note">The tab you are on is marked three ways: a soft blue pill behind a blue icon, and an ink label. Android uses the same pill, so it reads at a glance. It marks state, so it is not one of the tinted icon containers in "What we never do". Review's count is the number of questions waiting. Add sits in the middle as a solid round button that is part of the bar, never floating over the list. It has no label, so it reads as an action rather than a place, and it opens the Add sheet. The circle is 48 (D-108).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="today">
+      <h2 class="t-title-2">Today</h2>
+      <p class="t-body c-2">The screen answers one question: what do the kids need from me today, and tonight? The sentence under the title names the most urgent thing. Blocks follow priority: things overdue or due today, then any question that blocks tomorrow, then what to pack.</p>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="scroll">
+            <div>
+              <div class="p-top">
+                <div><h3 class="t-title-1">Today</h3><div class="t-callout c-3" style="margin-top:2px">Tuesday 4 November</div></div>
+                <div class="actions">
+                  <button class="ibtn press" aria-label="History"><svg class="i"><use href="#i-clock"/></svg></button>
+                  <button class="ibtn press" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+                </div>
+              </div>
+              <p class="finding"><em>The museum trip payment is overdue.</em> Pack Maya's sports kit tonight.</p>
+            </div>
+            <div class="chips" role="group" aria-label="Filter by child">
+              <button class="chip plain press" aria-pressed="true">Everyone</button>
+              <button class="chip press" aria-pressed="false"><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya</button>
+              <button class="chip press" aria-pressed="false"><span class="avatar sm" style="--c:var(--child-2)">L</span>Leo</button>
+            </div>
+            <div class="section">
+              <div class="section-h"><h4 class="t-title-3">Needs doing</h4><span class="t-callout c-2 num">3 left</span></div>
+              <div class="tasklist">
+              <div class="task is-overdue">
+                <button class="check press" role="checkbox" aria-checked="false" aria-label="Complete: Pay for the museum trip"><svg class="i"><use href="#i-check"/></svg></button>
+                <div class="body"><span class="title">Pay for the museum trip</span><div class="meta"><span class="when overdue"><svg class="i"><use href="#i-alert"/></svg>Overdue · was due Mon</span><span><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya</span></div></div>
+              </div>
+              <div class="task">
+                <button class="check press" role="checkbox" aria-checked="false" aria-label="Complete: Return the swimming consent form"><svg class="i"><use href="#i-check"/></svg></button>
+                <div class="body"><span class="title">Return the swimming consent form</span><div class="meta"><span class="when today">Due today</span><span><span class="avatar sm" style="--c:var(--child-2)">L</span>Leo</span><span><svg class="i"><use href="#i-clip"/></svg>PDF</span></div></div>
+              </div>
+              <div class="task">
+                <button class="check press" role="checkbox" aria-checked="false" aria-label="Complete: Pack lunch"><svg class="i"><use href="#i-check"/></svg></button>
+                <div class="body"><span class="title">Pack lunch</span><div class="meta"><span><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya</span><span><svg class="i"><use href="#i-repeat"/></svg>School days</span></div></div>
+              </div>
+              </div>
+            </div>
+            <div class="ask">
+              <div><div class="q"><svg class="i"><use href="#i-help"/></svg>Costume for the Year 3 play: Maya or Leo?</div><div class="ctx">Needed tomorrow · Oakfield Primary</div></div>
+              <div class="answers">
+                <button class="chip press"><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya</button>
+                <button class="chip press"><span class="avatar sm" style="--c:var(--child-2)">L</span>Leo</button>
+                <button class="btn ghost press">Not for us</button>
+              </div>
+            </div>
+            <div class="section">
+            <div class="section-h"><h4 class="t-title-3">For tomorrow</h4><span class="t-callout c-2">Wed 5 Nov</span></div>
+            <div class="tomorrow">
+              <div class="slot">
+                <div class="time num">9:00</div>
+                <div class="what">
+                  <div class="t-body-strong">Sports day</div>
+                  <div class="t-callout c-2">Whole school</div>
+                  <div class="bag">
+                    <div class="bag-h"><span class="avatar sm" style="--c:var(--child-1)">M</span>Maya's bag</div>
+                    <div class="pack">
+                      <button class="packitem press" aria-pressed="false"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Trainers</button>
+                      <button class="packitem press" aria-pressed="false"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Water bottle</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="slot">
+                <div class="time num">All<small>day</small></div>
+                <div class="what"><div class="t-body-strong">Non-uniform day</div><div class="t-callout c-2">£1 donation · Leo</div></div>
+              </div>
+            </div>
+            </div>
+            <a class="attach" href="#today">3 more this week in Upcoming <svg class="i s"><use href="#i-chev"/></svg></a>
+          </div>
+          <nav class="tabbar" aria-label="Main">
+            <button class="press" aria-current="page"><svg class="i"><use href="#i-sun"/></svg>Today</button>
+            <button class="press"><svg class="i"><use href="#i-list"/></svg>Upcoming</button>
+            <button class="press add" aria-label="Add" aria-haspopup="dialog"><span class="fill"><svg class="i"><use href="#i-plus"/></svg></span></button>
+            <button class="press"><svg class="i"><use href="#i-news"/></svg>Updates</button>
+            <button class="press"><svg class="i"><use href="#i-inbox"/></svg>Review<span class="count num">2</span></button>
+          </nav>
+        </div>
+        <span class="t-callout c-3">18:30, so "For tomorrow" is showing</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast toast-live" id="toast" data-hidden role="status" aria-live="polite"><svg class="i s"><use href="#i-check"/></svg>Marked as done<button class="press" id="toast-undo">Undo</button></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var css = function (n) { return getComputedStyle(root).getPropertyValue('--' + n).trim(); };
+
+  function setTheme(mode) {
+    if (mode === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { if (mode === 'dark') localStorage.setItem('sts.theme', 'dark'); else localStorage.removeItem('sts.theme'); } catch (e) {}
+    document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeBtn === mode)); });
+    requestAnimationFrame(render);
+  }
+  document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.themeBtn); }); });
+  if (root.getAttribute('data-theme') === 'dark') setTheme('dark');
+
+  function rgb(c) { var el = document.createElement('i'); el.style.color = c; document.body.appendChild(el); var m = getComputedStyle(el).color.match(/[\d.]+/g); el.remove(); return m ? m.slice(0, 3).map(Number) : [0, 0, 0]; }
+  function lum(c) { return rgb(c).map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [.2126, .7152, .0722][i]; }, 0); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function hex(c) { return '#' + rgb(c).map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); }
+  // [foreground, background, minimum]. Words need 4.5:1, controls without words 3:1, and the
+  // tone steps enough difference to read as separate shapes (D-113).
+  var pairs = [
+    ['text', 'bg'], ['text', 'surface-3'], ['text', 'accent-soft'], ['text-2', 'bg'], ['text-2', 'surface-3'], ['text-3', 'surface'], ['text-3', 'surface-2'], ['text-3', 'surface-3'], ['text-3', 'bg'],
+    ['on-accent', 'accent'], ['accent-text', 'bg'], ['accent-text', 'surface'], ['accent-text', 'accent-soft'], ['text-2', 'accent-soft'],
+    ['danger-text', 'bg'], ['danger-text', 'surface'], ['danger-text', 'danger-soft'], ['warning-text', 'warning-soft'], ['success-text', 'success-soft'], ['#ffffff', 'danger'],
+    ['child-1', 'surface'], ['child-2', 'surface'], ['child-3', 'surface'], ['child-4', 'surface'], ['child-5', 'surface'], ['child-6', 'surface'],
+    ['control', 'surface', 3], ['control', 'bg', 3], ['danger-text', 'surface', 3],
+    ['edge', 'surface', 1.2], ['edge', 'bg', 1.1]
+  ];
+  function render() {
+    var tb = document.getElementById('contrast-body'); tb.innerHTML = '';
+    pairs.forEach(function (p) {
+      var min = p[2] || 4.5, fg = p[0].charAt(0) === '#' ? p[0] : css(p[0]), bg = css(p[1]), r = ratio(fg, bg), ok = r >= min;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><code>' + p[0] + '</code> on <code>' + p[1] + '</code></td><td><span class="sample" style="color:' + fg + ';background:' + bg + '">Due Thursday</span></td><td class="num">' + r.toFixed(2) + ':1 <span class="c-3">(min ' + min + ')</span></td><td class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? 'Pass' : 'Fail') + '</td>';
+      tb.appendChild(tr);
+    });
+    document.querySelectorAll('[data-swatches]').forEach(function (w) {
+      w.innerHTML = '';
+      w.dataset.swatches.split(' ').forEach(function (n) { var d = document.createElement('div'); d.className = 'sw'; d.innerHTML = '<i style="background:var(--' + n + ')"></i><div><b>' + n + '</b><span>' + hex(css(n)) + '</span></div>'; w.appendChild(d); });
+    });
+  }
+
+  var sl = document.getElementById('space-list');
+  [1, 2, 3, 4, 5, 6, 8, 10].forEach(function (n) { var v = css('sp-' + n), d = document.createElement('div'); d.className = 'space-row'; d.innerHTML = '<code>sp-' + n + '</code><span class="spec">' + v + '</span><i style="width:' + v + '"></i>'; sl.appendChild(d); });
+
+  var toast = document.getElementById('toast'), timer;
+  function showToast() { toast.removeAttribute('data-hidden'); clearTimeout(timer); timer = setTimeout(function () { toast.setAttribute('data-hidden', ''); }, 5000); }
+  document.querySelectorAll('.check').forEach(function (c) { c.addEventListener('click', function () { var on = c.getAttribute('aria-checked') !== 'true'; c.setAttribute('aria-checked', String(on)); var row = c.closest('.task'); if (row) row.classList.toggle('is-done', on); if (on) showToast(); }); });
+  document.querySelectorAll('.switch').forEach(function (s) { s.addEventListener('click', function () { s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true')); }); });
+  document.querySelectorAll('.packitem').forEach(function (p) { p.addEventListener('click', function () { p.setAttribute('aria-pressed', String(p.getAttribute('aria-pressed') !== 'true')); }); });
+  document.querySelectorAll('.seg:not(#themebar), .chips').forEach(function (g) { g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || !g.contains(b)) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); });
+  document.querySelectorAll('.tabbar').forEach(function (t) { t.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.classList.contains('add')) return; t.querySelectorAll('button').forEach(function (x) { if (x === b) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); }); });
+  document.getElementById('show-toast').addEventListener('click', showToast);
+  document.getElementById('toast-undo').addEventListener('click', function () { toast.setAttribute('data-hidden', ''); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else if (!toast.hasAttribute('data-hidden')) showToast(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slop index · design system · Refrain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
+    <link rel="stylesheet" href="../system.css" />
+    <link rel="stylesheet" href="slop-index.css" />
+  </head>
+  <body>
+    <!-- Specimen for /slop-index and /slop-index/[pattern] (task T3). Example names and counts below are
+         layout samples for this page only; the live pages read every number from D1. -->
+    <main>
+      <section class="section" style="padding-top: var(--space-8)">
+        <div class="container-narrow">
+          <h1 class="display-l">Slop index specimens</h1>
+          <p class="lead">Components for the pattern leaderboard, names leaderboard, Hall of Fame, sources and the remove request form. Styles live in <code>features/slop-index.css</code>.</p>
+          <p class="notice is-info placeholder" data-placeholder="Sample data" style="margin-top: var(--space-5)">Every name and count on this page is a sample for layout.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <h2 class="display-m">Pattern trend tables</h2>
+          <div class="si-trends">
+            <div class="si-trend">
+              <h3 class="title">Endings</h3>
+              <table class="si-table">
+                <thead>
+                  <tr><th scope="col">Pattern</th><th scope="col" class="num">This week</th><th scope="col" class="num">Last week</th><th scope="col" class="num">Change</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><a href="#">-ify</a></th><td class="num">12</td><td class="num">9</td><td class="num"><span class="si-change is-up">+3</span></td></tr>
+                  <tr><th scope="row"><a href="#">-ly</a></th><td class="num">7</td><td class="num">10</td><td class="num"><span class="si-change is-down">-3</span></td></tr>
+                  <tr><th scope="row"><a href="#">-ora</a></th><td class="num">4</td><td class="num">4</td><td class="num"><span class="si-change">same</span></td></tr>
+                  <tr><th scope="row"><a href="#">-iq</a></th><td class="num">1</td><td class="num">0</td><td class="num"><span class="si-change is-new">new</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="si-trend">
+              <h3 class="title">Roots</h3>
+              <table class="si-table">
+                <thead>
+                  <tr><th scope="col">Pattern</th><th scope="col" class="num">This week</th><th scope="col" class="num">Last week</th><th scope="col" class="num">Change</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><a href="#">nex</a></th><td class="num">5</td><td class="num">2</td><td class="num"><span class="si-change is-up">+3</span></td></tr>
+                  <tr><th scope="row"><a href="#">flow</a></th><td class="num">3</td><td class="num">3</td><td class="num"><span class="si-change">same</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="si-trend">
+              <h3 class="title">Habits</h3>
+              <p class="si-empty">No data yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="display-m">Names leaderboard</h2>
+          <ol class="si-board">
+            <li>
+              <span class="si-rank tabular">1</span>
+              <span class="si-board-main"><a class="si-name" href="#">Nexorify</a><span class="si-tags"><a class="tag" href="#">-ify</a><a class="tag" href="#">nex</a></span></span>
+              <span class="si-board-meta"><a class="si-source" href="#">Show HN</a><span class="score is-high"><span class="score-bar"><span style="width: 100%"></span></span>100</span></span>
+            </li>
+            <li>
+              <span class="si-rank tabular">2</span>
+              <span class="si-board-main"><a class="si-name" href="#">TaskAI</a><span class="si-tags"><span class="tag">AI glued on</span></span></span>
+              <span class="si-board-meta"><a class="si-source" href="#">TrustMRR</a><span class="score is-high"><span class="score-bar"><span style="width: 60%"></span></span>60</span></span>
+            </li>
+            <li>
+              <span class="si-rank tabular">3</span>
+              <span class="si-board-main"><span class="si-name">Quillflow</span><span class="si-tags"><a class="tag" href="#">flow</a></span></span>
+              <span class="si-board-meta"><span class="si-source">Slop checker</span><span class="score is-mid"><span class="score-bar"><span style="width: 30%"></span></span>30</span></span>
+            </li>
+          </ol>
+
+          <h3 class="title" style="margin-top: var(--space-7)">Pattern page examples</h3>
+          <ul class="si-examples">
+            <li><a class="si-name" href="#">Streakify</a><span class="si-board-meta"><a class="si-source" href="#">Show HN</a><span class="score is-high"><span class="score-bar"><span style="width: 55%"></span></span>55</span></span></li>
+            <li><span class="si-name">Lumify</span><span class="si-board-meta"><span class="si-source">Slop checker</span><span class="score is-high"><span class="score-bar"><span style="width: 100%"></span></span>100</span></span></li>
+          </ul>
+          <p class="si-empty">No data yet.</p>
+        </div>
+      </section>
+
+      <section class="section section-dark">
+        <div class="container">
+          <h2 class="display-m">Hall of Fame: <span class="mark">clean names</span></h2>
+          <ul class="si-fame">
+            <li><a class="si-fame-name" href="#">Harbor</a><p class="si-fame-desc">A shared inbox for small support teams.</p><a class="si-source" href="#">TrustMRR</a></li>
+            <li><a class="si-fame-name" href="#">Skipjar</a><p class="si-fame-desc">A habit tracker where friends see when you skip a day.</p><a class="si-source" href="#">Show HN</a></li>
+            <li><span class="si-fame-name">Ledger</span><span class="si-source">Slop checker</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container-narrow">
+          <h2 class="display-m">Sources</h2>
+          <ul class="si-sources">
+            <li>
+              <h3 class="title">Show HN</h3>
+              <p>Show HN posts from the last day and a half, read through the public Algolia Hacker News search API.</p>
+              <p class="small muted">Last run 2026-11-08: 104 names read, 104 new. 104 in the index.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container-narrow">
+          <h2 class="display-m">Remove my product</h2>
+          <p class="notice is-info" role="status" style="margin-top: var(--space-5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Got it. We read every request by hand and hide the name once we've found it.</p>
+          <form class="si-form" onsubmit="return false">
+            <div class="field"><label class="label" for="n">Product name</label><input class="input" id="n" /></div>
+            <div class="field"><label class="label" for="u">Link to the product <span class="muted">(optional)</span></label><input class="input" id="u" type="url" placeholder="https://" /></div>
+            <div class="field"><label class="label" for="r">Anything we should know <span class="muted">(optional)</span></label><textarea class="input si-textarea" id="r" rows="3"></textarea></div>
+            <div><button class="btn btn-dark" type="submit">Send request</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

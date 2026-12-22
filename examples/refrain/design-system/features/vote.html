@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shortlist and friend vote · design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
+    <link rel="stylesheet" href="../system.css" />
+    <link rel="stylesheet" href="vote.css" />
+    <link rel="stylesheet" href="../ds.css" />
+  </head>
+  <body>
+    <main class="container-narrow" style="padding-block: var(--space-8)">
+      <h1 class="display-l">Shortlist and friend vote</h1>
+      <p class="lead">
+        The shortlist panel under the generator results, its sticky bar, the share box and the <code>/vote/[id]</code> page. Styles live in
+        <code>features/vote.css</code> and build on the buttons, inputs, tags, scores and notices in <code>system.css</code>. Names, counts and comments here are design samples.
+      </p>
+
+      <section class="ds-group" style="margin-top: var(--space-7)">
+        <h3>Shortlist panel</h3>
+        <div class="ds-specimen">
+          <section class="shortlist" style="margin-top: 0">
+            <div class="shortlist-head">
+              <h2 class="title">Your shortlist</h2>
+              <p class="small muted">3 of 10 saved on this device</p>
+            </div>
+            <ul class="shortlist-list">
+              <li class="shortlist-item">
+                <input class="shortlist-pick" type="checkbox" checked aria-label="Include Spanner in the vote" />
+                <div class="shortlist-body">
+                  <p class="shortlist-name">Spanner</p>
+                  <p class="shortlist-meaning">A hand tool for the fittings on old bikes.</p>
+                </div>
+                <div class="shortlist-meta">
+                  <span class="tag">Real word</span>
+                  <span class="score is-low">Slop 4</span>
+                  <span class="domain is-taken">.com taken</span>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Remove Spanner from the shortlist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+              </li>
+              <li class="shortlist-item">
+                <input class="shortlist-pick" type="checkbox" checked aria-label="Include Bladro in the vote" />
+                <div class="shortlist-body">
+                  <p class="shortlist-name">Bladro</p>
+                  <p class="shortlist-meaning">Bell and derailleur, run together.</p>
+                </div>
+                <div class="shortlist-meta">
+                  <span class="tag">Coined</span>
+                  <span class="score is-low">Slop 0</span>
+                  <span class="domain is-free">.com free</span>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Remove Bladro from the shortlist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+              </li>
+              <li class="shortlist-item">
+                <input class="shortlist-pick" type="checkbox" aria-label="Include Chainring in the vote" />
+                <div class="shortlist-body">
+                  <p class="shortlist-name">Chainring</p>
+                </div>
+                <div class="shortlist-meta">
+                  <span class="domain is-unknown">.com unchecked</span>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Remove Chainring from the shortlist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+              </li>
+            </ul>
+            <div class="shortlist-ask is-ready">
+              <div>
+                <p class="shortlist-ask-title">Can't decide between them?</p>
+                <p class="small muted">They vote on 2 names without an account. You get a link to send.</p>
+              </div>
+              <button class="btn btn-primary" type="button">Ask friends which one</button>
+            </div>
+          </section>
+          <p class="ds-note">
+            Ticks choose which names go into the vote (2 to 8). The prompt gets the marker once 3 names are saved. The third row is an entry saved before details were stored: no meaning, score or tag.
+          </p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Shortlist with one name</h3>
+        <div class="ds-specimen">
+          <div class="shortlist-ask">
+            <p class="small muted">Save one more name to ask friends which one they'd pick.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Sticky bar</h3>
+        <div class="ds-specimen is-alt" style="display: grid; place-items: center; min-height: 120px">
+          <a class="shortlist-bar" href="#" style="position: static; transform: none; animation: none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+            3 saved
+            <span class="shortlist-bar-cta">Ask friends</span>
+          </a>
+          <p class="ds-note">Fixed to the bottom centre while the shortlist panel is below the fold; it jumps to the panel. With one name it reads "View shortlist".</p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Share box</h3>
+        <div class="ds-specimen">
+          <div class="vote-share">
+            <label class="label" for="s-link">Send this link to friends</label>
+            <div class="vote-share-row">
+              <input id="s-link" class="input vote-share-url" readonly value="https://example.com/vote/kNbeg5vn8g" />
+              <button class="btn btn-dark" type="button">Copy link</button>
+            </div>
+            <div class="vote-share-links">
+              <a class="btn btn-sm" href="#">Post on X</a>
+              <a class="btn btn-sm" href="#">Send on WhatsApp</a>
+              <a class="btn btn-sm btn-ghost" href="#">Open the vote</a>
+            </div>
+          </div>
+          <p class="ds-note">Shown in the shortlist panel after "Ask friends which one", and at the top of the vote page for the person who started it.</p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Vote page: ballot</h3>
+        <div class="ds-specimen">
+          <div class="vote-intro center">
+            <h2 class="display-l">Which name <span class="mark">would you pick?</span></h2>
+            <p class="vote-for">A podcast about restoring old bikes in a small garage</p>
+            <p class="lead">A friend is choosing a name and wants your pick. One vote each, no account needed.</p>
+          </div>
+          <form class="vote-board vote-ballot" onsubmit="return false">
+            <fieldset class="vote-options">
+              <legend class="sr-only">Pick one name</legend>
+              <label class="vote-option">
+                <input type="radio" name="s-choice" />
+                <span class="vote-option-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+                <span class="vote-option-body"><span class="vote-option-name">Spanner</span><span class="vote-option-meaning">A hand tool for the fittings on old bikes.</span></span>
+              </label>
+              <label class="vote-option">
+                <input type="radio" name="s-choice" checked />
+                <span class="vote-option-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+                <span class="vote-option-body"><span class="vote-option-name">Bladro</span><span class="vote-option-meaning">Bell and derailleur, run together.</span></span>
+              </label>
+              <label class="vote-option">
+                <input type="radio" name="s-choice" />
+                <span class="vote-option-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+                <span class="vote-option-body"><span class="vote-option-name">Chainring</span><span class="vote-option-meaning">The front gear on a bike.</span></span>
+              </label>
+            </fieldset>
+            <div class="field vote-comment">
+              <label class="label" for="s-comment">Why that one? <span class="muted">(optional)</span></label>
+              <textarea id="s-comment" class="input" rows="2" maxlength="140" placeholder="Easy to say, and the .com is free"></textarea>
+              <span class="field-hint tabular">0/140</span>
+            </div>
+            <div class="vote-submit">
+              <button class="btn btn-primary btn-lg" type="submit">Vote for Bladro</button>
+              <p class="btn-note">Your vote is anonymous. Comments are shown to everyone who opens this link.</p>
+            </div>
+          </form>
+          <p class="ds-note">The picked card gets an ink border, a red check and the marker under the name.</p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Vote page: results</h3>
+        <div class="ds-specimen is-alt">
+          <section class="vote-results">
+            <div class="vote-results-head">
+              <h2 class="display-m">Bladro is ahead</h2>
+              <p class="small muted tabular">5 votes · you picked Bladro</p>
+            </div>
+            <ol class="vote-tally">
+              <li class="vote-row is-leader">
+                <div class="vote-row-head">
+                  <span class="vote-row-name">Bladro <span class="tag">Your vote</span></span>
+                  <span class="vote-row-count tabular">60% <span class="muted">(3)</span></span>
+                </div>
+                <span class="vote-meter"><span style="width: 60%"></span></span>
+                <p class="vote-row-meaning">Bell and derailleur, run together.</p>
+              </li>
+              <li class="vote-row">
+                <div class="vote-row-head">
+                  <span class="vote-row-name">Spanner</span>
+                  <span class="vote-row-count tabular">40% <span class="muted">(2)</span></span>
+                </div>
+                <span class="vote-meter"><span style="width: 40%"></span></span>
+                <p class="vote-row-meaning">A hand tool for the fittings on old bikes.</p>
+              </li>
+              <li class="vote-row">
+                <div class="vote-row-head">
+                  <span class="vote-row-name">Chainring</span>
+                  <span class="vote-row-count tabular">0% <span class="muted">(0)</span></span>
+                </div>
+                <span class="vote-meter"><span style="width: 0%"></span></span>
+              </li>
+            </ol>
+            <div class="vote-comments">
+              <h3 class="title">What people said</h3>
+              <ul>
+                <li>
+                  <p>Sounds like a bike shop I'd actually walk into</p>
+                  <span class="small muted">Voted Bladro · 12 min ago</span>
+                </li>
+                <li>
+                  <p>Spanner is easier to spell</p>
+                  <span class="small muted">Voted Spanner · 2 h ago</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <p class="ds-note">Shown after voting and to the person who started the vote. It refreshes every 15 seconds while the tab is open. A tie reads "It's a tie so far" with no leader highlight; with no votes the heading is "No votes yet".</p>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Share image</h3>
+        <div class="ds-specimen">
+          <p>Generated per vote at <code>/vote/[id]/opengraph-image</code> (1200 × 630) with <code>next/og</code>: "Which name would you pick?", the description in muted ink, up to six names in outlined boxes, and a marker-highlighted "Vote, no account needed".</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

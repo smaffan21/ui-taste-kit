@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Domains and limits · design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" />
+    <link rel="stylesheet" href="../system.css" />
+    <link rel="stylesheet" href="domains.css" />
+    <link rel="stylesheet" href="../ds.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+    </svg>
+    <main class="container-narrow" style="padding-block: var(--space-8)">
+      <h1 class="display-l">Domains and limits</h1>
+      <p class="lead">
+        The "Only names I can register" toggle, the domain pieces on a name card and the limit panel with share-to-unlock. Styles live in <code>features/domains.css</code> and build on chips,
+        <code>.domain</code>, the name card and notices in <code>system.css</code>. Names and domains here are design samples.
+      </p>
+
+      <section class="ds-group" style="margin-top: var(--space-7)">
+        <h3>Composer toggle</h3>
+        <p>A chip with a check box after the tone chips, so it reads as on or off rather than a fifth tone.</p>
+        <div class="ds-specimen">
+          <div class="composer-row">
+            <div class="composer-options">
+              <div class="chips" role="group" aria-label="Tone">
+                <button class="chip" type="button" aria-pressed="true">Any tone</button>
+                <button class="chip" type="button" aria-pressed="false">Playful</button>
+                <button class="chip" type="button" aria-pressed="false">Serious</button>
+                <button class="chip" type="button" aria-pressed="false">One word</button>
+              </div>
+              <button class="chip chip-check" type="button" aria-pressed="false">Only names I can register</button>
+              <button class="chip chip-check" type="button" aria-pressed="true">Only names I can register</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Name card domains</h3>
+        <p>
+          A registrable run puts the free alternative where the .com status was, in green and linked to a registrar search. On any card whose .com isn't free, "Try instead" loads close
+          variants on demand: free ones first with a green dot, then any that couldn't be checked.
+        </p>
+        <div class="ds-specimen">
+          <div class="name-grid">
+            <article class="name-card">
+              <div class="name-card-head"><h3 class="name">Slipday</h3><span class="score is-low"><span class="score-bar"><span style="width: 4%"></span></span>0</span></div>
+              <p class="meaning">The day you slip, which your friends get to see.</p>
+              <div class="name-card-foot">
+                <div class="meta"><span class="tag">Compound</span><a class="domain is-free is-alt" href="#">tryslipday.com free</a><button class="domain-try" type="button">Try instead</button></div>
+                <div class="actions"><button class="icon-btn" type="button" aria-label="Hear Slipday"><svg><use href="#i-volume" /></svg></button><button class="icon-btn" type="button" aria-label="Save Slipday"><svg><use href="#i-heart" /></svg></button></div>
+              </div>
+            </article>
+            <article class="name-card">
+              <div class="name-card-head"><h3 class="name">Ferry</h3><span class="score is-low"><span class="score-bar"><span style="width: 8%"></span></span>8</span></div>
+              <p class="meaning">Carries a payment from one side to the other.</p>
+              <div class="name-card-foot">
+                <div class="meta"><span class="tag">Real word</span><span class="domain is-taken">.com taken</span></div>
+                <div class="actions"><button class="icon-btn" type="button" aria-label="Hear Ferry"><svg><use href="#i-volume" /></svg></button><button class="icon-btn" type="button" aria-label="Save Ferry"><svg><use href="#i-heart" /></svg></button></div>
+              </div>
+              <ul class="domain-variants">
+                <li><a class="domain is-free" href="#">tryferry.com</a></li>
+                <li><a class="domain is-free" href="#">ferryhq.com</a></li>
+                <li><a class="domain is-unknown" href="#">ferry.dev unchecked</a></li>
+              </ul>
+            </article>
+            <article class="name-card">
+              <div class="name-card-head"><h3 class="name">Nudge</h3><span class="score is-low"><span class="score-bar"><span style="width: 6%"></span></span>6</span></div>
+              <p class="meaning">A small push when a payment is late.</p>
+              <div class="name-card-foot">
+                <div class="meta"><span class="tag">Verb</span><span class="domain is-taken">.com taken</span></div>
+                <div class="actions"><button class="icon-btn" type="button" aria-label="Hear Nudge"><svg><use href="#i-volume" /></svg></button><button class="icon-btn" type="button" aria-label="Save Nudge"><svg><use href="#i-heart" /></svg></button></div>
+              </div>
+              <p class="domain-variants-empty">No close variants free</p>
+            </article>
+            <article class="name-card">
+              <div class="name-card-head"><h3 class="name">Chaser</h3><span class="score is-low"><span class="score-bar"><span style="width: 4%"></span></span>2</span></div>
+              <p class="meaning">Follows up on the invoice so you don't have to.</p>
+              <div class="name-card-foot">
+                <div class="meta"><span class="tag">Real word</span><span class="domain is-taken">.com taken</span><button class="domain-try" type="button" aria-busy="true">Checking…</button></div>
+                <div class="actions"><button class="icon-btn" type="button" aria-label="Hear Chaser"><svg><use href="#i-volume" /></svg></button><button class="icon-btn" type="button" aria-label="Save Chaser"><svg><use href="#i-heart" /></svg></button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-group">
+        <h3>Limit panel</h3>
+        <p>Replaces the error line when the day's runs are used. The countdown is to midnight UTC. Share-to-unlock is offered once a day and needs 2 saved names.</p>
+        <div class="ds-specimen">
+          <section class="limit-panel">
+            <div>
+              <h2 class="limit-panel-title">That's today's free runs used</h2>
+              <p class="limit-panel-reset">New runs in 5h 12m, at midnight UTC.</p>
+            </div>
+            <p class="limit-panel-still">You can still <a href="#">score a name you already have</a>, go through <a href="#">your saved names</a> and see how your friend votes are going.</p>
+            <div class="limit-unlock">
+              <div>
+                <p class="limit-unlock-title">Get 3 more runs</p>
+                <p class="small muted">Ask friends to vote on your saved names. The first vote you start today adds 3 runs.</p>
+              </div>
+              <button class="btn btn-primary" type="button">Ask friends which one <svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
+            </div>
+          </section>
+          <p class="notice is-ok" role="status" style="margin-top: var(--space-4)"><svg aria-hidden="true"><use href="#i-check" /></svg>3 more runs unlocked for today.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+/* Styles for the checker feature. Owned by its task in PLAN.md section 13; tokens come from system.css. */
+
+.check-shell {
+  margin-top: var(--space-6);
+  text-align: left;
+}
+
+/* Form: the composer frame with labelled fields */
+.check-form {
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+.check-name-input {
+  min-height: 56px;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* Beats .composer textarea, which strips the border for the homepage composer */
+.check-form .check-textarea {
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  font: 400 var(--text-base) / 1.5 var(--font-body);
+  resize: vertical;
+}
+.check-form .check-textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgb(29 26 22 / 0.08);
+}
+.check-optin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.check-optin input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* Result */
+.check-result {
+  margin-top: var(--space-6);
+  scroll-margin-top: 88px;
+  text-align: left;
+}
+.check-verdict {
+  align-items: start;
+}
+.check-verdict-body {
+  min-width: 0;
+}
+.check-verdict-name {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.check-verdict-name .strike {
+  white-space: normal;
+}
+.check-verdict-line {
+  margin-top: var(--space-2);
+}
+.check-verdict-clean,
+.check-verdict-hint {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+.verdict-score.is-mid {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.check-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.check-share.is-centered {
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+.check-remaining {
+  margin-top: var(--space-3);
+}
+
+/* How the score works */
+.check-how {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.check-how p {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-2);
+}
+.check-how a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .check-form {
+    padding: var(--space-4);
+  }
+  .check-verdict {
+    grid-template-columns: 1fr;
+    padding: var(--space-5);
+  }
+  .check-verdict .verdict-score {
+    width: 96px;
+    height: 96px;
+    font-size: 2.25rem;
+  }
+  .check-how {
+    grid-template-columns: 1fr;
+  }
+  .check-share > .btn {
+    flex: 1 1 auto;
+  }
+}
