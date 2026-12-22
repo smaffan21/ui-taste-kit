@@ -27,12 +27,12 @@ In a framework project, keep the sheet as a static page or a route (`/design-sys
 8. **Content blocks:** cards (only if the product has repeated items), list rows, tables, badges and status, avatars.
 9. **Navigation:** header, mobile menu, tabs, breadcrumbs, pagination, footer, as the product needs.
 10. **Feedback:** toasts, inline notices, modals and confirmation dialogs, empty states, loading and skeletons, error pages.
-11. **The product's own pieces:** whatever only this product has (Refrain's name card with its slop score and strike; a dashboard's main chart; an editor's canvas). Build these properly; they carry the identity.
+11. **The product's own pieces:** whatever only this product has (a name generator's result card with its score; a dashboard's main chart; an editor's canvas). Build these properly; they carry the identity.
 12. **Page patterns:** two or three key screens or sections assembled from the parts: a hero, a pricing block, a settings page, a dashboard home.
 13. **Motion and interaction:** easing and duration tokens, press and hover behaviour, enter and exit, reduced motion. Demonstrate them live.
 14. **Rules:** the numbered do and don't list for this product (from the house rules, the study's "leave" list and the user's notes).
 
-Every specimen uses real content. Hovering a specimen can reveal its markup to copy (Refrain's sheet does this); optional but useful.
+Every specimen uses real content. Hovering a specimen can reveal its markup to copy; optional but useful.
 
 ## DESIGN.md
 

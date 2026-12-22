@@ -42,7 +42,7 @@ Ask the user, in one message, only what you could not find out, including: "Any 
 
 ### B2. References → `design/references/` (method: `references/reference-study.md`)
 
-1. If there is a library (see `SKILL.md`), open one or two past studies to see what good looks like. Reuse one only if this app is in the same category or serves the same people.
+1. If you have past studies (see `SKILL.md`), open one or two to see what good looks like. Reuse one only if this app is in the same category or serves the same people.
 2. Choose 10 to 40 sites: the user's favourites; the best in the same category; products the same users love; two or three craft anchors for the surface type. Write them to `design/references/sites.txt` (`slug url` per line, `# Group` lines between groups).
 3. Capture: `node <skill>/scripts/capture-refs.mjs design/references --list design/references/sites.txt`. App screens behind a login: save screenshots by hand into `design/references/<app>/`, one line each on what it shows.
 4. Gallery: `node <skill>/scripts/gallery.mjs design/references`.

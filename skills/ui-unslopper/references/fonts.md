@@ -14,7 +14,7 @@ Checked against posts on X and design write-ups, December 2026. Refresh this lis
 | Geist, Geist Mono | Vercel and shadcn starters | Same as Inter, sparingly |
 | Space Grotesk | What models switch to when told "not Inter" | Nothing; pick something else |
 | Instrument Serif | The serif-italic accent word in every AI hero | Nothing; designers complain it has been worn out |
-| Bricolage Grotesque | Named on X as one of three faces to ban from agents | Nothing new. (The Refrain example uses it; copy that example's process, not its font) |
+| Bricolage Grotesque | Named on X as one of three faces to ban from agents | Nothing new |
 | Fraunces | Same X list; the "tasteful" serif on cream pages | Nothing new |
 | Plus Jakarta Sans, Manrope, Sora | The next ring of defaults in generated UI | Body text, if the display face carries identity |
 | Poppins, Montserrat | Template and Canva defaults | Nothing new |

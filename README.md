@@ -2,7 +2,7 @@
 
 A setup for AI coding agents (Claude Code, Codex, Cursor and others) so the interfaces they build stop looking AI-generated.
 
-It installs **ui-unslopper**, one skill with three modes (Strategy, Build, Refine). Every run follows the same order: inspect what is there, write a plan you approve, do only what the plan says, check the result, report. The Build mode, which sets up an app's design, goes like this:
+It installs **ui-unslopper** (also public on its own at https://github.com/smaffan21/ui-unslopper), one skill with three modes (Strategy, Build, Refine). Every run follows the same order: inspect what is there, write a plan you approve, do only what the plan says, check the result, report. The Build mode, which sets up an app's design, goes like this:
 
 1. **Look for an approved design sheet** in the project. If there is one, build only from it.
 2. If not, **understand the app**: what it is, who it is for, its stack, every screen, what it looks like today, the components it needs.

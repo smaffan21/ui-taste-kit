@@ -27,7 +27,7 @@ The product in one plain sentence, the users and their situation, and what succe
 
 1. Capture the first screens of 8 to 15 products in the category and products the same users already love: `node <skill>/scripts/capture-refs.mjs design/strategy/refs <url> ...`, then `node <skill>/scripts/gallery.mjs design/strategy/refs`.
 2. **The cliché:** what most of them do (layout, palette, hero line, imagery). This product should not look like that.
-3. **The gap:** what none of them show that this product genuinely has. (If a kit library is available, HeyReel's `site-research/DESIGN-BRIEF.md` is the model.)
+3. **The gap:** what none of them show that this product genuinely has. Example: a study of 98 sites for a laptop-video product found that almost none showed a real laptop in a real room, so the page was built around real footage.
 4. **The conventions to keep:** what the best of them do that users now expect.
 
 ### S3. Surfaces and hierarchy → `design/STRATEGY.md`
