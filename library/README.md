@@ -1,11 +1,20 @@
 # Library
 
-Real reference studies and design sheets from products built with this process, December 2026. Use them two ways:
+Real reference studies and design sheets from products built with this process, December 2026. These are someone else's products, so they probably are not about your app. They are here for three reasons:
 
-- **As a head start.** If the new app is close to one of these (same category, same audience, same platform), reuse its site list, its picks and its analysis instead of starting from nothing, then add references of your own.
-- **As the model of what each step produces.** A references folder with a gallery, a written analysis with numbers, a direction with signatures, a design sheet, a DESIGN.md.
+1. **Proof of the flow.** Each folder shows what the process actually produced for a real product: the references that were collected, the ones the owner picked, the prototype the picks were tried in, the direction that came out of it, the polished UI and the design system at the end. Read one before your first run to see what "done" looks like at each step.
+2. **The vibe.** They show the level of taste and finish to aim for, and what kind of references are worth collecting.
+3. **A head start, only if it fits.** If your app really is close to one of these (same category, same audience, same platform), reuse its site list, picks and analysis, then add references of your own. If it isn't, don't force it: collect fresh references for your product.
 
-Copy the process and the thinking, not the look: every new product gets its own. Two older choices here are now on the AI-tell list (see the notes in the table); don't carry them over.
+Copy the process and the thinking, never the look: every product gets its own. A few older choices here are now on the AI-tell list (see the notes in the table); don't carry them over.
+
+## How the flow went, in practice
+
+- **HeyReel (the app):** 59 screens from 15 creation apps captured and annotated by pattern in a picker page (`heyreel/app-references/`). The owner marked the screens to keep. Those picks were tried in a clickable prototype built as a Claude artifact, with a switch for each open question (light or dark, where settings sit, how presets show), so every option could be seen against the others. The winners became the locked direction in `APP-DIRECTION.md`, then the brand, then the real app.
+- **HeyReel (the website):** 98 sites in six groups, a gallery, a written study per group, the owner's picks (`approved-picks.jpg`) and a combined brief. A later direction replaced the first one; the brief says so at the top, which is normal.
+- **Refrain:** 42 sites by one maker captured and measured, what to take and what to leave written down (`references/ANALYSIS.md`), a full design sheet built from that, the sheet approved, then the product built on it (`DESIGN.md` records each step and date).
+- **Notch:** a reference site measured to the pixel for the website (`REFERENCE_SPEC.md`), then a design sheet for the desktop app that every new screen starts from.
+- **School tracker:** the sheet came first, then the tokens package and a lint rule so the app cannot use colours or sizes outside it.
 
 Screenshots of other companies' sites and apps are kept here only for private study. Capture galleries hold the first screen of each site (desktop and mobile); `sites.json` lists the URLs, so `capture-refs.mjs` can recapture full pages.
 

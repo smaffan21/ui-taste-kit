@@ -6,7 +6,7 @@ It installs one process that every UI task goes through:
 
 1. **Look for an approved design sheet** in the project. If there is one, build only from it.
 2. If not, **understand the app**: what it is, who it is for, its stack, every screen, what it looks like today, the components it needs.
-3. **Build a references folder**: start from the past studies in `library/`, capture 10 to 40 real products (screenshots plus their measured fonts, sizes and colours), and open a gallery where you mark the ones you like.
+3. **Build a references folder**: capture 10 to 40 real products (screenshots plus their measured fonts, sizes and colours), and open a gallery where you mark the ones you like.
 4. **Write the analysis**: what the references share, what to take, what to leave, and the signature moves that belong to this product.
 5. **Apply Emil Kowalski's rules** for interaction and motion.
 6. **Build the design sheet and the components** in the app's own stack.
@@ -40,7 +40,7 @@ Or do it yourself: `node install.mjs` (Node 18+; Node 22 and Chrome for the brow
 | `global/RULES.md` | The short block the installer adds to each agent's global instructions |
 | `install.mjs` | Installer for Claude Code and Codex; `SETUP.md` covers other agents |
 
-Learn the process from the library, not its look. A few older choices in it (Bricolage Grotesque in Refrain, Instrument Serif and glowing gradient buttons in HeyReel) are now on the AI-tell list; `library/README.md` flags them.
+The library is proof of the flow and a sense of the bar to aim for: what the references looked like, what got picked, the prototype the picks were tried in, and the design system at the end, for products like HeyReel, Notch and Refrain. Reuse a study directly only if your app is close to one. Learn the process from it, not its look. A few older choices in it (Bricolage Grotesque in Refrain, Instrument Serif and glowing gradient buttons in HeyReel) are now on the AI-tell list; `library/README.md` flags them.
 
 The library holds screenshots of other companies' sites and apps for private study only. Keep this repo private.
 

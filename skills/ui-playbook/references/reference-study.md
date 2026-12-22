@@ -13,7 +13,7 @@ Aim for 6 to 15. A mix:
 | Same audience, other category | 1 to 3 | apps the same people use daily (a journaling app, a fitness app) |
 | Taste anchors for the surface type | 2 to 3 | Linear, Stripe or Raycast for a marketing page; Linear, Attio or Notion for an app |
 
-Start with the kit's `library/README.md`: if a past study covers a similar product, reuse its site list (`sites.json`), picks and analysis.
+Look at the kit's `library/` first to see what a good set looks like. Reuse a past study's site list (`sites.json`), picks and analysis only if it covers a similar product or audience; most of the time this product needs its own.
 
 Finding new ones: search "best <category> apps", Product Hunt top products in the category, and galleries (godly.website, One Page Love, Awwwards, siteinspire, Land-book; Mobbin and Page Flows for app screens). A single designer or studio whose sites share one language is a strong source: Refrain was built from all 42 sites by one indie maker, which gave it a coherent voice.
 

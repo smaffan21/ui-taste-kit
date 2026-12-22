@@ -9,7 +9,7 @@ The rule behind everything here: **no UI is built before there is an approved de
 
 **This is not one house style.** A phone app for parents, a trading dashboard, a game and a fashion site should look nothing alike. The only hard limits are the AI tells in Part A of `references/house-rules.md` (resting shadows, gradients, pills and badges everywhere, icons in tinted tiles, purple, the AI-default fonts, the template landing page). Inside those limits, experiment: the references and the user's taste decide the look.
 
-**The kit's library.** The file `KIT_PATH` next to this SKILL.md holds the folder the kit was cloned to. Its `library/` has the owner's past reference studies, galleries and design sheets for real products (a video tool, a desktop app, a YC prep site, marketing sites, a phone app). Read `library/README.md` before step 2: a past study of a similar product is the best head start. If `KIT_PATH` is missing, look for a `ui-taste-kit` folder in the home directory.
+**The kit's library.** The file `KIT_PATH` next to this SKILL.md holds the folder the kit was cloned to. Its `library/` has past reference studies, galleries, prototypes and design sheets from other products (a video tool, a desktop app, a YC prep site, marketing sites, a phone app). They are probably not about this app. Use them to see what each step of this process produces and the level of finish to aim for; reuse one directly only when this app is genuinely close to it. If `KIT_PATH` is missing, look for a `ui-taste-kit` folder in the home directory.
 
 Keep the user posted with one line at the start of each step. The whole first run takes a while; that is expected.
 
@@ -40,7 +40,7 @@ Ask the user only what you cannot find out, in one message, including: "Any apps
 
 Never design from imagination. Build `design/references/` from 10 to 40 real, well-made products. Method: `references/reference-study.md`.
 
-1. **Start from the library.** Check `<KIT_PATH>/library/README.md` for a past study of a similar product or audience; reuse its picks and analysis where they fit.
+1. **Look at the library first.** Read `<KIT_PATH>/library/README.md` and open one or two past studies to see what a good references folder, analysis and sheet look like. Reuse a study's sites or picks only if this app is in the same category or serves the same people; otherwise collect fresh references for this product.
 2. **Pick sites:** the user's favourites first; the best products in the same category; products the same users already love; two or three craft anchors for the surface type (persuade: Linear, Stripe, Vercel, Raycast; operate: Linear, Attio, Notion; mobile: the category leaders on the App Store, Mobbin). Write them to `design/references/sites.txt`, one `slug url` per line, grouped with `# heading` lines.
 3. **Capture:** `node <this-skill>/scripts/capture-refs.mjs design/references --list design/references/sites.txt` (desktop and mobile, screen-by-screen slices, computed fonts, sizes, colours and radii in `tokens.json`). For app screens behind a login, save screenshots by hand into `design/references/<app>/`.
 4. **Gallery:** `node <this-skill>/scripts/gallery.mjs design/references` writes `design/references/index.html`. Tell the user to open it, mark the ones they like with Keep and paste back the copied list. Save their answer as `design/references/PICKS.md`. For app screens, an annotated gallery with a note and a pattern tag per screen is even better (the library's `heyreel/app-references/index.html` is the model).
