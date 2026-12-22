@@ -1,0 +1,984 @@
+[
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "rotato",
+  "url": "https://www.rotato.app/",
+  "title": "Rotato: 3D Mockup Generator & Animator",
+  "height": 17550,
+  "final_url": "https://rotato.app/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "jitter",
+  "url": "https://jitter.video/",
+  "desktop": "error: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jitter.video/\", waiting until \"domcontentloade",
+  "mobile": "error: Page.goto: net::ERR_CONNECTION_CLOSED at https://jitter.video/\nCall log:\n  - navigating to \"https://jitter.video/\", wait"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "mockey-laptop-video",
+  "url": "https://mockey.ai/video-mockups/tech/laptop",
+  "title": "100+ Laptop Video Mockups to Edit Online",
+  "height": 4602,
+  "final_url": "https://mockey.ai/video-mockups/tech/laptop",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "vectary",
+  "url": "https://www.vectary.com/",
+  "title": "The collaborative platform for AI-accelerated ideation and interactive 3D | Vectary",
+  "height": 6078,
+  "final_url": "https://www.vectary.com/",
+  "desktop": "ok",
+  "mobile": "error: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.vectary.com/\", waiting until \"domcontentlo"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "screen-studio",
+  "url": "https://screen.studio/",
+  "title": "Screen Studio \u2014 Professional screen recorder for macOS",
+  "height": 25203,
+  "final_url": "https://screen.studio/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "supademo",
+  "url": "https://supademo.com/",
+  "title": "Supademo: AI Interactive Product Demos",
+  "height": 11057,
+  "final_url": "https://supademo.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "trupeer",
+  "url": "https://www.trupeer.ai/",
+  "title": "Trupeer AI | Enterprise Transformation Software",
+  "height": 9160,
+  "final_url": "https://www.trupeer.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "synthesia",
+  "url": "https://www.synthesia.io/",
+  "title": "Synthesia: #1 AI Video Platform for Business",
+  "height": 13336,
+  "final_url": "https://www.synthesia.io/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "yans-media",
+  "url": "https://yansmedia.com/",
+  "title": "Explainer Video Company & Animation Studio | Yans Media",
+  "height": 10343,
+  "final_url": "https://www.yansmedia.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "epipheo",
+  "url": "https://epipheo.com/",
+  "title": "Epipheo | Films, Shows, Series & Explainer Videos",
+  "height": 9725,
+  "final_url": "https://epipheo.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "content-beta",
+  "url": "https://www.contentbeta.com/",
+  "title": "B2B Video & Design Agency for Tech | ContentBeta",
+  "height": 10856,
+  "final_url": "https://www.contentbeta.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "superside",
+  "url": "https://www.superside.com/",
+  "title": "Superside: The World Largest AI-Native Creative Agency",
+  "height": 11604,
+  "final_url": "https://www.superside.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "penji",
+  "url": "https://penji.co/",
+  "title": "Professional Graphic Design Services | Creative Subscription Services - Penji",
+  "height": 19469,
+  "final_url": "https://penji.co/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "video-husky",
+  "url": "https://www.videohusky.com/",
+  "title": "Unlimited Video Editing Requests and Revisions - Video Husky",
+  "height": 9596,
+  "final_url": "https://www.videohusky.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "billo",
+  "url": "https://billo.app/",
+  "title": "Billo.app - #1 Creator Marketing Platform for UGC",
+  "height": 8741,
+  "final_url": "https://billo.app/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "icon",
+  "url": "https://icon.me/",
+  "title": "The Agency | Icon",
+  "height": 10721,
+  "final_url": "https://icon.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "adcreative",
+  "url": "https://www.adcreative.ai/",
+  "title": "AI Ad Creative Generator for High-Converting Ads | AdCreative.ai",
+  "height": 15739,
+  "final_url": "https://www.adcreative.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "raycast",
+  "url": "https://www.raycast.com/",
+  "title": "Raycast - Your shortcut to everything",
+  "height": 16032,
+  "final_url": "https://www.raycast.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "cursor",
+  "url": "https://cursor.com/",
+  "title": "AI Coding Agent for Building Ambitious Software | Cursor",
+  "height": 9047,
+  "final_url": "https://cursor.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "craft",
+  "url": "https://www.craft.do/",
+  "title": "Craft \u2014 Productivity App for Notes, Tasks, and Docs",
+  "height": 11032,
+  "final_url": "https://www.craft.do/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "bartender",
+  "url": "https://www.macbartender.com/",
+  "desktop": "error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.macbartender.com/\nCall log:\n  - navigating to \"https://www.macbarte",
+  "mobile": "error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.macbartender.com/\nCall log:\n  - navigating to \"https://www.macbarte"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "notchnook",
+  "url": "https://lo.cafe/notchnook",
+  "title": "NotchNook: the Mac notch app for music, calendar and files | lo.cafe",
+  "height": 4845,
+  "final_url": "https://lo.cafe/notchnook/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "fey",
+  "url": "https://fey.com/",
+  "title": "Fey joined Wealthsimple",
+  "height": 900,
+  "final_url": "https://fey.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "reflect",
+  "url": "https://reflect.app/",
+  "title": "Reflect",
+  "height": 11926,
+  "final_url": "https://reflect.app/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "vercel",
+  "url": "https://vercel.com/",
+  "title": "Agentic Infrastructure - Vercel",
+  "height": 5930,
+  "final_url": "https://vercel.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "artboard-laptop-video",
+  "url": "https://artboard.studio/laptop-mockup-video",
+  "title": "Mockup Design | 5,000+ Device, Apparel & Print Mockups",
+  "height": 900,
+  "final_url": "https://artboard.studio/mockup",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "mockuuups",
+  "url": "https://mockuuups.studio/",
+  "title": "Free Mockup Generator \u2014 5300+ Mockups | Mockuuups",
+  "height": 7869,
+  "final_url": "https://mockuuups.studio/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "flexclip-app-mockup",
+  "url": "https://www.flexclip.com/create/app-mockup-video.html",
+  "desktop": "error: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.flexclip.com/create/app-mockup-video.html\"",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "spline",
+  "url": "https://spline.design/",
+  "title": "Spline - Free 3D Design Tool in Your Browser",
+  "height": 8602,
+  "final_url": "https://spline.design/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "cap",
+  "url": "https://cap.so/",
+  "title": "Free, open source screen recorder and Loom alternative | Cap",
+  "height": 16923,
+  "final_url": "https://cap.so/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "storylane",
+  "url": "https://www.storylane.io/",
+  "title": "Storylane - Demo Automation and Website Agent Software",
+  "height": 8031,
+  "final_url": "https://www.storylane.io/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "focusee",
+  "url": "https://focusee.imobie.com/",
+  "title": "FocuSee \u00ae | Auto-Editing Screen Recorder (Windows & Mac)",
+  "height": 12725,
+  "final_url": "https://focusee.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "heygen",
+  "url": "https://www.heygen.com/",
+  "title": "HeyGen: Create AI Videos with Your Personal Avatar",
+  "height": 18738,
+  "final_url": "https://www.heygen.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "breadnbeyond",
+  "url": "https://breadnbeyond.com/",
+  "title": "Premium Animated Explainer Video Company | Breadnbeyond",
+  "height": 8923,
+  "final_url": "https://breadnbeyond.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "sandwich",
+  "url": "https://sandwich.co/",
+  "title": "Sandwich: video production company for technology brands",
+  "height": 7996,
+  "final_url": "https://sandwich.co/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "maverickframe-launch",
+  "url": "https://maverickframe.com/services/product-launch-video/",
+  "title": "Product Launch Video Production | SaaS, AI & App Launch Films",
+  "height": 23925,
+  "final_url": "https://maverickframe.com/services/product-launch-video/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "designjoy",
+  "url": "https://www.designjoy.co/",
+  "title": "Designjoy - Design as a Subscription",
+  "height": 6932,
+  "final_url": "https://www.designjoy.co/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "manypixels",
+  "url": "https://www.manypixels.co/",
+  "title": "ManyPixels | Graphic Design Subscription Service",
+  "height": 10986,
+  "final_url": "https://www.manypixels.co/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "vidchops",
+  "url": "https://vidchops.com/",
+  "title": "Vidchops | Professional Video Editing Company",
+  "height": 21534,
+  "final_url": "https://vidchops.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "insense",
+  "url": "https://insense.pro/",
+  "title": "#1 Influencer Marketing Platform for UGC & Creator Ads, Insense",
+  "height": 10852,
+  "final_url": "https://insense.pro/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "captions",
+  "url": "https://www.captions.ai/",
+  "title": "Captions: AI That Edits Like a Professional Editor",
+  "height": 9161,
+  "final_url": "https://captions.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "pencil",
+  "url": "https://www.trypencil.com/",
+  "title": "Pencil \u2014 The AI Operating System for Marketing",
+  "height": 9372,
+  "final_url": "https://trypencil.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "arc",
+  "url": "https://arc.net/",
+  "title": "A farewell to Arc",
+  "height": 5634,
+  "final_url": "https://arc.net/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "granola",
+  "url": "https://www.granola.ai/",
+  "title": "Granola \u2014 The AI Notepad for back-to-back meetings",
+  "height": 14422,
+  "final_url": "https://www.granola.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "warp",
+  "url": "https://www.warp.dev/",
+  "title": "Warp \u2014 Open Infrastructure for Cloud Software Factories",
+  "height": 9899,
+  "final_url": "https://www.warp.dev/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "mimestream",
+  "url": "https://mimestream.com/",
+  "title": "Mimestream | A native macOS email client for Gmail",
+  "height": 7385,
+  "final_url": "https://mimestream.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "framer",
+  "url": "https://www.framer.com/",
+  "title": "Framer: Free website builder and AI design agent",
+  "height": 12573,
+  "final_url": "https://www.framer.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "nothing",
+  "url": "https://nothing.tech/",
+  "title": "Nothing | UK",
+  "height": 9096,
+  "final_url": "https://nothing.tech/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "limitless",
+  "url": "https://www.limitless.ai/",
+  "desktop": "error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.limitless.ai/\nCall log:\n  - navigating to \"https://www.limitless.ai",
+  "mobile": "error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.limitless.ai/\nCall log:\n  - navigating to \"https://www.limitless.ai"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "resend",
+  "url": "https://resend.com/",
+  "title": "Resend \u00b7 Email for developers",
+  "height": 13385,
+  "final_url": "https://resend.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "shots-so",
+  "url": "https://shots.so/",
+  "title": "Shots - Create Amazing Mockups",
+  "height": 900,
+  "final_url": "https://shots.so/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "angle",
+  "url": "https://angle.sh/",
+  "title": "Angle 4 - 7600+ Device Mockups for Figma, Sketch and XD",
+  "height": 3796,
+  "final_url": "https://angle.sh/",
+  "desktop": "ok",
+  "mobile": "error: Page.goto: net::ERR_CONNECTION_CLOSED at https://angle.sh/\nCall log:\n  - navigating to \"https://angle.sh/\", waiting unti"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "postspark",
+  "url": "https://postspark.app/",
+  "desktop": "error: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://postspark.app/\", waiting until \"domcontentload",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "app-launchpad",
+  "url": "https://theapplaunchpad.com/",
+  "title": "AppLaunchpad: Free App Store Screenshot Generator",
+  "height": 11488,
+  "final_url": "https://theapplaunchpad.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "tella",
+  "url": "https://www.tella.tv/",
+  "title": "Tella | All-in-One AI Video Creation",
+  "height": 10706,
+  "final_url": "https://www.tella.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "clueso",
+  "url": "https://www.clueso.io/",
+  "title": "AI video creation platform for every team | Clueso",
+  "height": 17976,
+  "final_url": "https://www.clueso.io/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "descript",
+  "url": "https://www.descript.com/",
+  "title": "Descript: AI Video & Audio Text-based Editor \u2014 Try Free",
+  "height": 9664,
+  "final_url": "https://www.descript.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "loom",
+  "url": "https://www.loom.com/",
+  "title": "Free screen recorder for Mac and PC | Loom",
+  "height": 12517,
+  "final_url": "https://www.loom.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "kasra-design",
+  "url": "https://kasradesign.com/",
+  "title": "Award-Winning Animation Company | Malaysia, Singapore, USA - Kasra Design",
+  "height": 11247,
+  "final_url": "https://www.kasradesign.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "vidico",
+  "url": "https://vidico.com/",
+  "title": "Error 403 Forbidden",
+  "height": 900,
+  "final_url": "https://vidico.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "zelios",
+  "url": "https://zelios.agency/",
+  "title": "\u041f\u0435\u0440\u0435\u0432\u0456\u0440\u043a\u0430 \u0431\u0435\u0437\u043f\u0435\u043a\u0438",
+  "height": 900,
+  "final_url": "https://zelios.agency/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "kimp",
+  "url": "https://www.kimp.io/",
+  "title": "Kimp - Unlimited Graphic Design & Video Design - Flat Fee Subscriptions",
+  "height": 13539,
+  "final_url": "https://www.kimp.io/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "flocksy",
+  "url": "https://flocksy.com/",
+  "title": "Flocksy - Your Dedicated Design Department, Flat Monthly Rate",
+  "height": 16101,
+  "final_url": "https://flocksy.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "arcads",
+  "url": "https://www.arcads.ai/",
+  "title": "Arcads - Create winning ads\u00a0with\u00a0AI",
+  "height": 10792,
+  "final_url": "https://www.arcads.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "trend",
+  "url": "https://www.trend.io/",
+  "title": "UGC Platform and Content Creator Network | Trend",
+  "height": 7682,
+  "final_url": "https://www.trend.io/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "submagic",
+  "url": "https://www.submagic.co/",
+  "title": "Submagic - AI captions and edits for viral shorts",
+  "height": 8123,
+  "final_url": "https://www.submagic.co/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "foreplay",
+  "url": "https://www.foreplay.co/",
+  "title": "Foreplay | The Complete Winning Ad Workflow - Save ads from Ad Libraries",
+  "height": 11536,
+  "final_url": "https://www.foreplay.co/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "dia",
+  "url": "https://www.diabrowser.com/",
+  "title": "Dia | The browser for better days at work.",
+  "height": 6671,
+  "final_url": "https://www.diabrowser.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "cleanshot",
+  "url": "https://cleanshot.com/",
+  "title": "CleanShot X for Mac",
+  "height": 11471,
+  "final_url": "https://cleanshot.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "superwhisper",
+  "url": "https://superwhisper.com/",
+  "title": "Superwhisper \u2014 AI Voice to Text for macOS, Windows, iOS & Android",
+  "height": 11706,
+  "final_url": "https://superwhisper.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "cleanmymac",
+  "url": "https://macpaw.com/cleanmymac",
+  "title": "CleanMyMac: The best Mac cleaner & maintenance software",
+  "height": 9653,
+  "final_url": "https://macpaw.com/cleanmymac",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "sunsama",
+  "url": "https://www.sunsama.com/",
+  "title": "Sunsama - Make work-life balance a reality.",
+  "height": 12083,
+  "final_url": "https://www.sunsama.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "teenage-engineering",
+  "url": "https://teenage.engineering/",
+  "title": "teenage engineering",
+  "height": 3295,
+  "final_url": "https://teenage.engineering/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "cluely",
+  "url": "https://cluely.com/",
+  "title": "Cluely | Undetectable AI Notetaker & Meeting Assistant",
+  "height": 6939,
+  "final_url": "https://cluely.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "attio",
+  "url": "https://attio.com/",
+  "title": "Attio: The CRM for agentic revenue",
+  "height": 17627,
+  "final_url": "https://attio.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "previewed",
+  "url": "https://previewed.app/",
+  "title": "Previewed - Free mockup generator for your app",
+  "height": 7688,
+  "final_url": "https://previewed.app/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "placeit",
+  "url": "https://placeit.net/",
+  "desktop": "error: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://placeit.net/\", waiting until \"domcontentloaded",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "pika-style",
+  "url": "https://pika.style/",
+  "title": "Pika \u2013 Make your screenshots and mockups look beautiful",
+  "height": 5394,
+  "final_url": "https://pika.style/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-mockup-video-tools",
+  "name": "screenshots-pro",
+  "url": "https://screenshots.pro/",
+  "title": "Screenshots Pro - App Store Screenshot Generator [iOS & Android]",
+  "height": 9218,
+  "final_url": "https://screenshots.pro/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "arcade",
+  "url": "https://www.arcade.software/",
+  "title": "Arcade | AI Video Generator for Marketing Teams",
+  "height": 6712,
+  "final_url": "https://www.arcade.software/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "guidde",
+  "url": "https://www.guidde.com/",
+  "title": "Guidde | AI Digital Adoption Platform for Video Training",
+  "height": 7491,
+  "final_url": "https://www.guidde.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-demo-video-tools",
+  "name": "kapwing",
+  "url": "https://www.kapwing.com/",
+  "title": "Kapwing: Make a Video About Anything",
+  "height": 10015,
+  "final_url": "https://www.kapwing.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "demoduck",
+  "url": "https://demoduck.com/",
+  "title": "Animated Explainer Video Production Company - Demo Duck",
+  "height": 11632,
+  "final_url": "https://demoduck.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "wyzowl",
+  "url": "https://www.wyzowl.com/",
+  "title": "Just a moment...",
+  "height": 900,
+  "final_url": "https://wyzowl.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "advids",
+  "url": "https://advids.co/",
+  "title": "Premium B2B Video Agency for AI, SaaS, and technology brands.",
+  "height": 20208,
+  "final_url": "https://advids.co/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-dfy-video-studios",
+  "name": "yum-yum-videos",
+  "url": "https://www.yumyumvideos.com/",
+  "title": "Animated Explainer Video Company | Yum Yum Videos",
+  "height": 10055,
+  "final_url": "https://www.yumyumvideos.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "vidpros",
+  "url": "https://vidpros.com/",
+  "title": "Video Editing Services for Content Creators - Vidpros",
+  "height": 17004,
+  "final_url": "https://vidpros.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-creative-subscriptions",
+  "name": "design-pickle",
+  "url": "https://designpickle.com/",
+  "title": "Graphic Design Rooted in Quality & Experience | Design Pickle",
+  "height": 12761,
+  "final_url": "https://designpickle.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "creatify",
+  "url": "https://creatify.ai/",
+  "title": "AI Ads That Win | Creatify Max, the AI Ad Agent",
+  "height": 10289,
+  "final_url": "https://creatify.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "makeugc",
+  "url": "https://www.makeugc.ai/",
+  "title": "AI Video Ad Generator, UGC Ads, Product Videos & AI Video | MakeUGC",
+  "height": 9962,
+  "final_url": "https://makeugc.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-ad-creative",
+  "name": "opus-clip",
+  "url": "https://www.opus.pro/",
+  "title": "OpusClip: #1 AI video clipping and editing tool",
+  "height": 8285,
+  "final_url": "https://www.opus.pro/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "linear",
+  "url": "https://linear.app/",
+  "title": "Linear \u2013 The system for product development",
+  "height": 9990,
+  "final_url": "https://linear.app/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "superhuman",
+  "url": "https://superhuman.com/",
+  "title": "Superhuman: Docs, Mail, and AI That Work Everywhere",
+  "height": 7846,
+  "final_url": "https://superhuman.com/",
+  "desktop": "ok",
+  "mobile": "error: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://superhuman.com/\", waiting until \"domcontentloa"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "things",
+  "url": "https://culturedcode.com/things/",
+  "title": "Things - To-Do List App for Mac & iOS",
+  "height": 8506,
+  "final_url": "https://culturedcode.com/things/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "wispr-flow",
+  "url": "https://wisprflow.ai/",
+  "title": "Wispr Flow | Voice to Text Dictation & AI Notetaker",
+  "height": 18654,
+  "final_url": "https://wisprflow.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "setapp",
+  "url": "https://setapp.com/",
+  "title": "Setapp | Powerful apps for Mac & iOS",
+  "height": 10422,
+  "final_url": "https://setapp.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "pitch",
+  "url": "https://pitch.com/",
+  "title": "The AI presentation workspace",
+  "height": 13337,
+  "final_url": "https://pitch.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "mymind",
+  "url": "https://mymind.com/",
+  "title": "mymind is the extension for your mind.",
+  "height": 18982,
+  "final_url": "https://mymind.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "notion-calendar",
+  "url": "https://www.notion.com/product/calendar",
+  "title": "Notion Calendar",
+  "height": 8451,
+  "final_url": "https://www.notion.com/product/calendar",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "6-desktop-app-sites",
+  "name": "lovable",
+  "url": "https://lovable.dev/",
+  "title": "Just a moment...",
+  "height": 900,
+  "final_url": "https://lovable.dev/",
+  "desktop": "ok",
+  "mobile": "ok"
+ }
+]

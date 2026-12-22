@@ -1,0 +1,422 @@
+[
+ {
+  "folder": "1-yc-official",
+  "name": "yc-home",
+  "url": "https://www.ycombinator.com/",
+  "title": "Y Combinator",
+  "height": 11701,
+  "final_url": "https://www.ycombinator.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-yc-official",
+  "name": "yc-apply",
+  "url": "https://www.ycombinator.com/apply",
+  "title": "Apply to YC | Y Combinator",
+  "height": 3004,
+  "final_url": "https://www.ycombinator.com/apply",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-yc-official",
+  "name": "yc-interview-guide",
+  "url": "https://www.ycombinator.com/interviews",
+  "title": "YC Interview Guide | Y Combinator",
+  "height": 5372,
+  "final_url": "https://www.ycombinator.com/interviews",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-yc-official",
+  "name": "yc-companies-directory",
+  "url": "https://www.ycombinator.com/companies",
+  "title": "The YC Startup Directory | Y Combinator",
+  "height": 1721,
+  "final_url": "https://www.ycombinator.com/companies",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-yc-official",
+  "name": "yc-startup-school",
+  "url": "https://www.startupschool.org/",
+  "title": "Startup School - The Best Resource for Founders",
+  "height": 4659,
+  "final_url": "https://www.startupschool.org/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "1-yc-official",
+  "name": "yc-cofounder-matching",
+  "url": "https://www.ycombinator.com/cofounder-matching",
+  "title": "Y Combinator Co-Founder Matching Platform - find a co-founder through YC | Y Combinator",
+  "height": 5046,
+  "final_url": "https://www.ycombinator.com/cofounder-matching",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-accelerators-vcs",
+  "name": "a16z-speedrun",
+  "url": "https://speedrun.a16z.com/",
+  "title": "speedrun",
+  "height": 6456,
+  "final_url": "https://speedrun.a16z.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-accelerators-vcs",
+  "name": "techstars-accelerators",
+  "url": "https://www.techstars.com/accelerators",
+  "title": "Startup Accelerator Programs & Funding | Techstars",
+  "height": 5446,
+  "final_url": "https://www.techstars.com/accelerators",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-accelerators-vcs",
+  "name": "antler-apply",
+  "url": "https://www.antler.co/apply",
+  "title": "Apply to Antler | Further, Faster",
+  "height": 1477,
+  "final_url": "https://www.antler.co/pitch",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-accelerators-vcs",
+  "name": "entrepreneur-first",
+  "url": "https://www.joinef.com/",
+  "title": "Found, don't follow | Entrepreneurs First",
+  "height": 6423,
+  "final_url": "https://www.joinef.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-accelerators-vcs",
+  "name": "south-park-commons",
+  "url": "https://www.southparkcommons.com/",
+  "title": "South Park Commons",
+  "height": 7883,
+  "final_url": "https://www.southparkcommons.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-accelerators-vcs",
+  "name": "neo",
+  "url": "https://neo.com/",
+  "title": "Neo",
+  "height": 3770,
+  "final_url": "https://neo.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "2-accelerators-vcs",
+  "name": "pear-accelerator",
+  "url": "https://pear.vc/pearx/",
+  "title": "PearX - Pear VC",
+  "height": 8991,
+  "final_url": "https://pear.vc/pearx/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "ycprepapp",
+  "url": "https://ycprepapp.com/",
+  "title": "YC PrepApp - Get 3 YC Alumni Reviews in 5 Days",
+  "height": 900,
+  "final_url": "https://ycprepapp.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "ycroaster",
+  "url": "https://www.ycroaster.com/",
+  "title": "Free YC Application Review & AI Feedback | YC Roaster",
+  "height": 7670,
+  "final_url": "https://www.ycroaster.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "ycinsight",
+  "url": "https://ycinsight.com/",
+  "title": "YC Insights \u2014 The Largest Open Database of YC Learnings",
+  "height": 10431,
+  "final_url": "https://ycinsight.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "ycinsight-checker",
+  "url": "https://ycinsight.com/tools/yc-application-checker",
+  "title": "YC Application Review (Free) \u2014 Checker, Tips & Feedback Before You Apply",
+  "height": 12472,
+  "final_url": "https://ycinsight.com/tools/yc-application-checker",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "andi-yc-advisor",
+  "url": "https://yc-advisor.andiai.com/",
+  "title": "YC Application Advisor \u2014 Free AI Review & Advice for Your Y Combinator Application | by Andi",
+  "height": 2108,
+  "final_url": "https://yc-advisor.andiai.com/#landing",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "rize-ai-reviewer",
+  "url": "https://ycreviewer.razorpay.com/",
+  "title": "AI YC Application Reviewer | Razorpay Rize",
+  "height": 3245,
+  "final_url": "https://ycreviewer.razorpay.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "rize-for-yc",
+  "url": "https://razorpay.com/rize/ycombinator/",
+  "title": "Rize for Y Combinator \u2013 Strengthen Your YC Application Now!",
+  "height": 7884,
+  "final_url": "https://razorpay.com/rize/ycombinator/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "hirecade-yc-review",
+  "url": "https://www.hirecade.com/learning/yc-application-review",
+  "title": "YC Application Review: Y Combinator Feedback | HireCade",
+  "height": 11810,
+  "final_url": "https://www.hirecade.com/learning/yc-application-review",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "yc-interview-simulator",
+  "url": "https://yci.vercel.app/",
+  "title": "YC Interview Simulator \u2013 Y Combinator Interview Prep",
+  "height": 1615,
+  "final_url": "https://yci.vercel.app/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "roundfunded",
+  "url": "https://www.roundfunded.com/",
+  "title": "Raise from 60,000+ Vetted Active Investors | Round Funded",
+  "height": 900,
+  "final_url": "https://www.roundfunded.com/en",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "founderhq-yc-review",
+  "url": "https://thefounderhq.com/yc-application-review-meeting/",
+  "title": "YC Application Review & Diagnostic | FounderHQ \u2013 Helping Startups Become Fundable | FounderHQ",
+  "height": 6278,
+  "final_url": "https://thefounderhq.com/yc-application-review-meeting/",
+  "desktop": "ok",
+  "mobile": "error: Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "leland-break-into-yc",
+  "url": "https://www.joinleland.com/audrey-cheng/o/full-yc-application-support-break-into-yc",
+  "title": "Break into Y Combinator \u2014\u00a0Full Application Support | Leland",
+  "height": 3155,
+  "final_url": "https://www.joinleland.com/audrey-cheng/o/full-yc-application-support-break-into-yc",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "3-yc-prep-tools",
+  "name": "leland-startup-founders",
+  "url": "https://www.joinleland.com/startup-founders",
+  "title": "Startup Founders | Leland",
+  "height": 5280,
+  "final_url": "https://www.joinleland.com/startup-founders",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-investor-tools",
+  "name": "angelmatch",
+  "url": "https://angelmatch.io/",
+  "title": "Angel Match: Database of 125,000+ Investors for Startups",
+  "height": 900,
+  "final_url": "https://angelmatch.io/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "4-investor-tools",
+  "name": "angelmatch-pricing",
+  "url": "https://angelmatch.io/pricing",
+  "title": "Pricing",
+  "height": 900,
+  "final_url": "https://angelmatch.io/pricing",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "rezi",
+  "url": "https://www.rezi.ai/",
+  "title": "The #1 AI Resume Builder \u2013 Forbes' Top Pick. Trusted by 4,785,497+",
+  "height": 16884,
+  "final_url": "https://www.rezi.ai/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "rezi-pricing",
+  "url": "https://www.rezi.ai/pricing",
+  "title": "Rezi Pricing: Plans With a 30-Day Money-Back Guarantee",
+  "height": 7733,
+  "final_url": "https://www.rezi.ai/pricing",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "advise-so",
+  "url": "https://advise.so/",
+  "title": "Advise.so - The Marketing Community That's Years Ahead",
+  "height": 6166,
+  "final_url": "https://advise.so/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "datafast",
+  "url": "https://datafa.st/",
+  "title": "DataFast | Find out which marketing channels drive your revenue",
+  "height": 14306,
+  "final_url": "https://datafa.st/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "applyall",
+  "url": "https://www.applyall.com/",
+  "title": "ApplyAll | Real Interviews or Your Money Back",
+  "height": 11826,
+  "final_url": "https://www.applyall.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "hirevire",
+  "url": "https://hirevire.com/",
+  "title": "Hirevire | Video Screening Software for Faster Hiring",
+  "height": 9522,
+  "final_url": "https://hirevire.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "hirevire-pricing",
+  "url": "https://hirevire.com/pricing",
+  "title": "Pricing | Hirevire - Video Screening Software",
+  "height": 7691,
+  "final_url": "https://hirevire.com/pricing",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "road-to-offer",
+  "url": "https://www.roadtooffer.com/",
+  "title": "AI Case Interview Practice for Consulting | Road to Offer",
+  "height": 12727,
+  "final_url": "https://www.roadtooffer.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "magicslides",
+  "url": "https://www.magicslides.app/",
+  "title": "AI Presentation Maker & PPT Slide Generator | MagicSlides",
+  "height": 18354,
+  "final_url": "https://www.magicslides.app/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "magicslides-pricing",
+  "url": "https://www.magicslides.app/pricing",
+  "title": "MagicSlides Pricing \u2013 Plans, Features & Subscription Options",
+  "height": 7818,
+  "final_url": "https://www.magicslides.app/pricing",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "codefast",
+  "url": "https://codefa.st/",
+  "title": "CodeFast | Learn to code in weeks, not months.",
+  "height": 21593,
+  "final_url": "https://codefa.st/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "shipfast",
+  "url": "https://shipfa.st/",
+  "title": "Launch Your Startup in Days, Not Weeks | ShipFast",
+  "height": 11124,
+  "final_url": "https://shipfa.st/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "trustmrr",
+  "url": "https://trustmrr.com/",
+  "title": "TrustMRR - Buy and Sell SaaS Startups",
+  "height": 9165,
+  "final_url": "https://trustmrr.com/",
+  "desktop": "ok",
+  "mobile": "ok"
+ },
+ {
+  "folder": "5-trustmrr-performers",
+  "name": "poach-vc",
+  "url": "https://poach.vc/",
+  "title": "Poach - Early stage founder leads for VCs",
+  "height": 6530,
+  "final_url": "https://www.poach.vc/",
+  "desktop": "ok",
+  "mobile": "ok"
+ }
+]

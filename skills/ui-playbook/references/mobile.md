@@ -1,6 +1,6 @@
 # Mobile apps
 
-Same process (brief, references, Emil, anti-slop, design sheet, approval), different references and a different sheet. The worked example is `examples/school-tracker-mobile/` in the kit: a React Native and Expo app for parents, with a simple sheet tuned for one-handed phone use.
+Same process (brief, references, Emil, anti-slop, design sheet, approval), different references and a different sheet. The worked example is `library/school-tracker-mobile/` in the kit (path in this skill's `KIT_PATH` file): a React Native and Expo app for parents, with a simple sheet tuned for one-handed phone use.
 
 ## References
 

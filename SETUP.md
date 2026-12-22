@@ -9,7 +9,7 @@ You are installing ui-taste-kit for the user on this computer. It sets up a proc
 
 ## 2. Keep the kit in a stable place
 
-If this folder is in Downloads or a temporary place, move or clone it to `~/ui-taste-kit` first, so the examples stay available. Updates later are `git pull` there, then step 3 again.
+If this folder is in Downloads or a temporary place, move or clone it to `~/ui-taste-kit` first, so the library stays available. Updates later are `git pull` there, then step 3 again.
 
 ## 3. Run the installer
 
@@ -35,11 +35,18 @@ Show the user the dry-run output before the real run if any existing skill will 
 
 - The skills folder now has `ui-playbook`, `emil-design-eng`, `design-taste-frontend`, `impeccable`, `frontend-design`, `web-design-guidelines`, `ux-copy`, `stop-slop`.
 - The global instructions file contains the block between `<!-- ui-taste-kit:start -->` and `<!-- ui-taste-kit:end -->`.
-- Tell the user to restart the agent or open a new session.
+- New sessions load the skills by themselves. In this session, read `ui-playbook/SKILL.md` from the installed skills folder directly for step 6.
 
-## 6. Tell the user how to use it
+## 6. Start on their app
 
-In three or four lines: start any UI task normally ("build a landing page for ..."); the agent will look for an approved design sheet, and if there is none it will study references, build a design sheet and ask them to approve it before building pages. The two finished examples are in `examples/` (open each `design-system` HTML file in a browser).
+Installing is only the first part. Then:
+
+1. Tell the user in two lines what is installed and what happens next.
+2. Ask which app or project to set up first, and where it is (a folder path or a repo). If the current folder is already an app, offer that one.
+3. Read the installed `ui-playbook` skill and run it on that project from step 0. In order: understand the app (`design/APP.md`), build the references folder from the kit's `library/` and new captures (`design/references/` with a gallery for the user to pick from), write the analysis, set the direction, decide the motion rules, build the design sheet and the components in the project's own stack, check everything with the design skills, then ask the user to approve the sheet.
+4. Keep them posted with one line per step. Stop and ask at the two points that need them: picking references in the gallery, and approving the sheet.
+
+If they would rather start later, tell them how: open any app with their agent and say "set up the UI with the kit" or just ask for a UI change; the global rules send the agent through the same steps.
 
 ## Uninstall
 

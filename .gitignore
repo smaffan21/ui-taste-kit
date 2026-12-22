@@ -1,7 +1,3 @@
 node_modules/
 .DS_Store
-# Reference captures are third-party screenshots: keep them local
-**/references/**/*.jpg
-**/references/**/*.png
-!examples/**/screenshots/*
 .taste-skill/

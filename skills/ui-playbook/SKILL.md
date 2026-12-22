@@ -1,120 +1,107 @@
 ---
 name: ui-playbook
-description: The house process for any UI work, so nothing ships looking AI-made. Before building or restyling a website, landing page, app screen, dashboard, component or slide, check the project for an approved design sheet and follow it. If there is none, make one first: study real reference products, apply Emil Kowalski's design engineering rules, run the anti-slop checks, build a design sheet page, and get the user's approval. Works for websites, web apps, mobile apps, desktop apps and slides. Use whenever the user asks to build, design, redesign, restyle, polish or review any interface, or says something looks generic, sloppy, templated, AI-made or "vibe coded".
+description: The house process for any UI work, so nothing ships looking AI-made. Before building or restyling a website, landing page, web app, mobile app, desktop app, dashboard, component or slide, check the project for an approved design sheet and follow it. If there is none, run the full process first - understand the app, collect real references into a references folder with a gallery, write the analysis, build a design sheet and the component library from it, check everything with the design skills (Emil Kowalski's rules, taste, Impeccable, web guidelines), and get the user's approval. Use whenever the user asks to build, design, redesign, restyle, polish or review any interface, to "set up the UI" or "use the kit" on an app, or says something looks generic, sloppy, templated, AI-made or vibe coded.
 ---
 
 # UI playbook
 
-The rule behind everything here: **no UI is built before there is an approved design sheet, and every UI after that is built from the sheet.** The sheet is what stops drift. It is made from real references, checked against Emil Kowalski's craft rules and the anti-slop rules, and approved by the user, so anything that follows it starts from taste instead of from the model's defaults.
+The rule behind everything here: **no UI is built before there is an approved design sheet, and every UI after that is built from the sheet.** The sheet is made from real references, checked with the design skills and approved by the user, so everything that follows starts from taste instead of from the model's defaults.
 
-**This is not one house style.** A phone app for parents, a trading dashboard, a game and a fashion site should look nothing alike. The only hard limits are the AI tells in Part A of `references/house-rules.md` (resting shadows, gradients, pills and badges everywhere, icons in tinted tiles, purple, the AI-default fonts, the template landing page). Inside those limits, experiment: the references and the user's taste decide the look, and each project gets its own sheet.
+**This is not one house style.** A phone app for parents, a trading dashboard, a game and a fashion site should look nothing alike. The only hard limits are the AI tells in Part A of `references/house-rules.md` (resting shadows, gradients, pills and badges everywhere, icons in tinted tiles, purple, the AI-default fonts, the template landing page). Inside those limits, experiment: the references and the user's taste decide the look.
+
+**The kit's library.** The file `KIT_PATH` next to this SKILL.md holds the folder the kit was cloned to. Its `library/` has the owner's past reference studies, galleries and design sheets for real products (a video tool, a desktop app, a YC prep site, marketing sites, a phone app). Read `library/README.md` before step 2: a past study of a similar product is the best head start. If `KIT_PATH` is missing, look for a `ui-taste-kit` folder in the home directory.
+
+Keep the user posted with one line at the start of each step. The whole first run takes a while; that is expected.
 
 ## Step 0: is there an approved sheet?
 
-Look in the project for `DESIGN.md` and a design sheet page (usually `design-system/index.html`).
+Look in the project for `DESIGN.md` and a design sheet (usually `design-system/index.html`).
 
-- **Approved sheet exists** (DESIGN.md has a line `Approved by ... on <date>`): go to **Build mode** at the bottom. Do not redesign, do not re-run the study.
-- **Sheet exists but not approved:** finish step 7 (show it, get approval) before building pages.
-- **No sheet:** run steps 1 to 7. Tell the user in one line that you are making the design sheet first and why.
-- **A tiny fix in a project with no sheet** (a typo, one spacing bug): just do it, following `references/house-rules.md`. Offer the sheet afterwards; never block a small fix on it.
+- **Approved** (DESIGN.md has `Approved by ... on <date>`): go to **Build mode** at the end. Do not redesign.
+- **Sheet but not approved:** go to step 7.
+- **No sheet:** run steps 1 to 7, in order. Say in one line that you are setting up the design first.
+- **A one-line fix with no sheet** (a typo, one spacing bug): do it within the house rules and offer the full process afterwards.
 
-## Step 1: brief
+## Step 1: understand the app
 
-Write five lines in `design/BRIEF.md`:
+Before looking at anyone else's design, know this one. Write `design/APP.md`:
 
-1. What the product is, in one plain sentence.
-2. Who uses it and in what situation.
-3. The one job this surface must do (sign up, find a record, compare plans).
-4. What only this product has: its name and what it means, its real numbers, its materials, its constraint. This is what keeps the design from being generic.
-5. Surface type and platform: **persuade** (marketing, landing), **operate** (app, dashboard, settings), **read** (docs, blog) or **experience** (portfolio, showcase), and web, mobile (iOS, Android, React Native, Flutter), desktop or slides. It changes which references you look for and what the sheet shows. For mobile, follow `references/mobile.md` alongside this file.
+1. **What it is and who it is for**, in plain sentences. Read the README, AGENTS.md or CLAUDE.md, docs, landing copy, the package files.
+2. **Platform and stack:** web (which framework, which styling: Tailwind, CSS modules, plain CSS), React Native or Expo, Flutter, SwiftUI, Electron, and so on. Where styles and components live now.
+3. **Every screen or section**, from the routes or navigation, with the one job each does.
+4. **What exists today:** run the app if you can (or open its pages) and screenshot the main screens at 1440 and 390 (for web: `node <design-taste-frontend>/scripts/inspect.mjs <url> --out design/current`), and list the current colours, fonts and components. Note what already works and must be kept.
+5. **The components it needs:** buttons, inputs, lists, cards, navigation, sheets, tables, charts, empty and loading states, and the product's own pieces.
+6. **What only this product has:** its name and what it means, real numbers, materials, the one constraint. This is what keeps the design from being generic.
+7. **Surface type:** persuade (marketing), operate (app, dashboard), read (docs) or experience (portfolio). For mobile also read `references/mobile.md`.
 
-Ask the user only for what you cannot infer, and ask once: "Any sites or apps whose look you like for this?" Their answer goes straight into step 2.
+Ask the user only what you cannot find out, in one message, including: "Any apps or sites whose look you like for this?"
 
-## Step 2: references
+## Step 2: the references folder
 
-Never design from imagination. Find 6 to 15 real, well-made products to learn from. Full method: `references/reference-study.md`.
+Never design from imagination. Build `design/references/` from 10 to 40 real, well-made products. Method: `references/reference-study.md`.
 
-- **Same category:** the best products doing the same job (for a habit tracker, the best habit trackers).
-- **Same audience, different category:** what these users already find polished.
-- **Taste anchors:** 2 or 3 sites known for craft in this surface type. Persuade: Linear, Stripe, Vercel, Raycast, Arc, Family. Operate: Linear app, Notion, Height, Attio, Vercel dashboard. Read: Stripe docs, Tailwind docs. Galleries for discovery: godly.website, One Page Love, Awwwards, siteinspire, Land-book, and Mobbin for app screens.
-- Any site the user named comes first.
-
-Capture them (desktop 1440 and mobile 390, screen-by-screen slices and computed styles):
-
-```
-node <this-skill>/scripts/capture-refs.mjs design/references <url> <url> ...
-```
-
-Read the slices, not just the full-page image. Then write `design/references/ANALYSIS.md` with four parts: what the references share (numbers from `tokens.json`: heading sizes, weights, tracking, radii, colours), the section or screen vocabulary they use, **what we take**, and **what we leave and why**. `examples/refrain/references/ANALYSIS.md` in the kit is the model to copy.
-
-Screenshots are third-party material: add `design/references/**/*.jpg` to `.gitignore`. Take principles, proportions and patterns. Never copy their copy, logos, illustrations or signature assets.
-
-Show the user 3 to 5 of the strongest captures with one line each on what you want to take, and let them react before you commit to a direction.
+1. **Start from the library.** Check `<KIT_PATH>/library/README.md` for a past study of a similar product or audience; reuse its picks and analysis where they fit.
+2. **Pick sites:** the user's favourites first; the best products in the same category; products the same users already love; two or three craft anchors for the surface type (persuade: Linear, Stripe, Vercel, Raycast; operate: Linear, Attio, Notion; mobile: the category leaders on the App Store, Mobbin). Write them to `design/references/sites.txt`, one `slug url` per line, grouped with `# heading` lines.
+3. **Capture:** `node <this-skill>/scripts/capture-refs.mjs design/references --list design/references/sites.txt` (desktop and mobile, screen-by-screen slices, computed fonts, sizes, colours and radii in `tokens.json`). For app screens behind a login, save screenshots by hand into `design/references/<app>/`.
+4. **Gallery:** `node <this-skill>/scripts/gallery.mjs design/references` writes `design/references/index.html`. Tell the user to open it, mark the ones they like with Keep and paste back the copied list. Save their answer as `design/references/PICKS.md`. For app screens, an annotated gallery with a note and a pattern tag per screen is even better (the library's `heyreel/app-references/index.html` is the model).
+5. **Analysis:** read the slices of the picked sites (not just the full page) and write `design/references/ANALYSIS.md`: what they share, with numbers from `tokens.json`; the screen or section vocabulary; **what we take**; **what we leave and why**; and one or two **signatures** that come from this product, not from the references.
+6. Add `design/references/**/*.jpg` and `*.png` to `.gitignore`: they are other companies' screens, for study only. Take principles and proportions; never copy their copy, logos, illustrations or signature assets.
 
 ## Step 3: direction
 
-Write the direction in DESIGN.md as one or two sentences plus one or two **signatures**: specific, ownable moves that come from the product itself (Refrain: a red pen that strikes out bad names, a yellow marker on the word that matters). A direction is not "clean and modern".
+In DESIGN.md (template: `templates/DESIGN.md`), write the direction in one or two sentences plus the signatures. Choose type with `references/fonts.md` (the faces people now read as AI-made, and good alternatives). When the brief is open, mock two or three directions as quick screens and let the user choose. Bold is fine; safe and average is the failure. For marketing pages, the `design-taste-frontend` run (inventory, draw a direction, section blueprints) is a good second source.
 
-Choose type with `references/fonts.md`: it lists the faces people now read as AI-made and good alternatives.
+## Step 4: craft and motion (Emil Kowalski)
 
-Try two or three directions as quick screens before committing when the brief is open; show them side by side and let the user pick. Bold is fine. Safe and average is the failure mode.
+Load the `emil-design-eng` skill and decide every interaction rule for this product: easing curves, durations, what animates and what never does, press feedback, hover only on real pointers, enter and exit, focus, popovers, sheets and toasts. Write them as tokens (`--ease-out`, `--dur-press`, `--dur-ui`) and short rules.
 
-For marketing pages, the `design-taste-frontend` skill's run (inventory, draw a direction, its section blueprints) is a good second source of directions and type and palette pairings; use it alongside the references, not instead of them.
+## Step 5: the design sheet and the components
 
-## Step 4: Emil's rules (craft and motion)
+Build both together, in the project's own stack, so the sheet shows the real thing:
 
-Load the `emil-design-eng` skill and decide, for the sheet, every interaction rule it covers: easing curves, durations, what animates and what never does, press feedback, hover only on real pointers, enter and exit, focus rings, how popovers and toasts behave. Write the decisions into the sheet's Motion and Interaction section as tokens (`--ease-out`, `--dur-press`, `--dur-ui`) and short rules. Defaults if nothing better comes up: strong ease-out, 150 to 250 ms for UI, buttons scale to 0.97 on press, never `transition: all`, never ease-in on entering elements, respect `prefers-reduced-motion`.
+- **Tokens** in code: colours with roles, type scale, spacing, radii, borders, motion (CSS variables, a Tailwind theme, a React Native theme object, Flutter ThemeData).
+- **Components** in the project's component folder: every part from `design/APP.md`, in every state (rest, hover, press, focus, disabled, loading, error, empty), plus the product's own pieces.
+- **The sheet:** `design-system/index.html` (or a `/design-system` route that imports the real components) showing foundations, every component in every state, two or three key screens assembled from them, the motion rules live, and the numbered rules. What it must contain: `references/design-sheet.md`.
+- **DESIGN.md:** direction, tokens table, rules, references used, exceptions.
 
-## Step 5: anti-slop
+Real content from the app, never lorem ipsum. In code, make raw colours and sizes impossible to use outside the tokens (a lint rule or a theme hook), as the library's school-tracker example does.
 
-Run all three layers on the draft sheet and fix what they find:
+## Step 6: check with the skills
 
-1. **House rules:** `references/house-rules.md`. Part A (the AI tells) must pass. Part B is defaults: break one if the design needs it, and note why in DESIGN.md.
-2. **design-taste-frontend gate:** its `scripts/lint.mjs` on the source and `scripts/inspect.mjs <file-or-url>` in a real browser at 1440/768/390. Exit code 1 means not done.
-3. **Impeccable:** its detector (`<impeccable-skill>/scripts/impeccable detect`, see that skill) and `critique` for a scored review.
+Run every check on the sheet and the components, fix what they find, and note any false positive in DESIGN.md:
 
-A finding that is a false positive for this design gets a one-line note in DESIGN.md, not silence.
+1. `references/house-rules.md`: Part A must pass; Part B changes need a reason.
+2. `design-taste-frontend`: `scripts/lint.mjs` on the source and `scripts/inspect.mjs <sheet>` at 1440, 768 and 390 (exit code 1 means not done).
+3. `impeccable`: the detector (`scripts/impeccable detect`), then `critique` for a scored review and `audit` for accessibility and responsiveness.
+4. `emil-design-eng`: review every interaction against the step 4 rules.
+5. `web-design-guidelines`: accessibility and interface-guideline review of the component code.
+6. `ux-copy` and `stop-slop` on all words in the UI.
+7. Look at the screenshots yourself and fix the three worst problems. At most three rounds.
 
-Copy on the sheet is real copy, run through `stop-slop` (no "Unlock", "Seamless", "Elevate", no not-X-but-Y lines). Standard UI pieces (cookie banners, sign-in, errors, empty states, confirmations) use the wording people know from well-known products; `ux-copy` helps.
+## Step 7: approval
 
-## Step 6: build the design sheet
+Show the user the sheet (screenshots and the file path or URL), with three lines: the direction, which references it came from, what the checks found and fixed. Apply their changes to the sheet and components, not to pages. When they approve, add `Approved by <name> on <YYYY-MM-DD>.` to DESIGN.md's Status, and add to the project's CLAUDE.md or AGENTS.md:
 
-The sheet is a real HTML page in the project, `design-system/index.html` with `design-system/tokens.css` (or `system.css`), plus `DESIGN.md`. What it must contain: `references/design-sheet.md`. In short:
-
-- Foundations: colour tokens with their roles, the type scale with real sample lines, spacing steps, radii, borders, the one rule for depth, icons (one set, one stroke).
-- Components in every state: buttons (primary, secondary, quiet; hover, press, focus, disabled, loading), inputs and forms with errors, cards and list rows, navigation, tabs, badges and status, tables if the product has data, modals, toasts, empty, loading and error states.
-- The product's own pieces (the thing only this product has), built for real.
-- Page patterns: two or three key screens or sections assembled from the parts above.
-- Motion and interaction rules from step 4, shown live where possible.
-- Rules: the do and don't list for this product, numbered, short.
-
-Use real content from the brief, never lorem ipsum. Placeholders that must not ship get a dashed outline. Template: `templates/DESIGN.md`. Worked examples in the kit: `examples/refrain/` (a marketing site and web tool) and `examples/school-tracker-mobile/` (a React Native phone app). Open their sheets in a browser. Learn the process from them, not the look: your product gets its own.
-
-## Step 7: look, fix, approve
-
-1. Screenshot the sheet at 1440 and 390 (`inspect.mjs` does this). Read the screenshots yourself. Fix the three worst problems. At most three rounds.
-2. Show the user the screenshots and the file path, with two or three lines on the direction and what came from which reference.
-3. Ask for approval or changes. Apply changes to the sheet, not to pages.
-4. When the user approves, add to DESIGN.md's Status: `Approved by <name> on <YYYY-MM-DD>.` Then add this line to the project's `CLAUDE.md` or `AGENTS.md` (create it if missing):
-
-   > UI: follow DESIGN.md and design-system/. Read both before any UI change. New patterns go into the sheet first and need approval.
+> UI: follow DESIGN.md and design-system/. Read both before any UI change. New patterns go into the sheet first and need approval.
 
 Never mark a sheet approved yourself.
 
 ## Build mode (an approved sheet exists)
 
-- Read DESIGN.md and the sheet before writing UI. Use its tokens and components; no new colours, font sizes, radii, shadows or one-off components.
-- Need something the sheet does not have? Add it to the sheet first, in the same style, show the user, then use it. Small and obvious additions (a new icon from the same set) can go in with a note.
-- After building, screenshot the page at 1440 and 390 next to the sheet and check they look like one product. Run the step 5 checks on the new page.
-- When the user corrects a design decision, update DESIGN.md and the sheet in the same task so the next page gets it right.
+- Read DESIGN.md and the sheet first. Use only its tokens and components.
+- Need something new? Add it to the sheet and components first, show the user, then use it.
+- After building a screen, screenshot it next to the sheet; run the step 6 checks on it.
+- When the user corrects a design decision, update DESIGN.md and the sheet in the same task.
 
-## Where the other skills fit
+## Files in this skill
 
-| Skill | Use it for |
+| File | What it is |
 | --- | --- |
-| `emil-design-eng` | Step 4, and any animation or interaction question |
-| `design-taste-frontend` | Step 3 directions for marketing pages; step 5 lint and browser gate |
-| `impeccable` | Step 5 detector and critique; `polish`, `audit`, `harden` before shipping; `document` to write DESIGN.md from an existing codebase |
-| `frontend-design` | General guidance when building the pages |
-| `web-design-guidelines` | Accessibility and interface-guideline review of finished code |
-| `ux-copy`, `stop-slop` | Interface copy and any prose on the page |
+| `references/house-rules.md` | Part A: the AI tells (hard bans). Part B: defaults. Per-platform notes |
+| `references/reference-study.md` | How to choose, capture and analyse references |
+| `references/design-sheet.md` | What the sheet must show |
+| `references/fonts.md` | AI-default fonts to avoid and good alternatives |
+| `references/mobile.md` | The mobile path |
+| `scripts/capture-refs.mjs` | Capture sites: screenshots, slices, computed styles |
+| `scripts/gallery.mjs` | Gallery page to browse captures and mark picks |
+| `templates/DESIGN.md` | DESIGN.md template |

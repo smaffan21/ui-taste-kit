@@ -13,25 +13,36 @@ Aim for 6 to 15. A mix:
 | Same audience, other category | 1 to 3 | apps the same people use daily (a journaling app, a fitness app) |
 | Taste anchors for the surface type | 2 to 3 | Linear, Stripe or Raycast for a marketing page; Linear, Attio or Notion for an app |
 
-Finding them: search "best <category> apps", Product Hunt top products in the category, and galleries (godly.website, One Page Love, Awwwards, siteinspire, Land-book; Mobbin and Page Flows for app screens). A single designer or studio whose sites share one language is a strong source: Refrain was built from all 42 sites by one indie maker, which gave it a coherent voice.
+Start with the kit's `library/README.md`: if a past study covers a similar product, reuse its site list (`sites.json`), picks and analysis.
+
+Finding new ones: search "best <category> apps", Product Hunt top products in the category, and galleries (godly.website, One Page Love, Awwwards, siteinspire, Land-book; Mobbin and Page Flows for app screens). A single designer or studio whose sites share one language is a strong source: Refrain was built from all 42 sites by one indie maker, which gave it a coherent voice.
 
 For app screens behind a login, use public product pages, help-centre screenshots, Mobbin, or ask the user for screenshots.
 
 ## 2. Capture
 
+Write the list to `design/references/sites.txt`. A `# Group` line puts the sites under it in their own folder, which the gallery turns into a filter:
+
 ```
-node <ui-playbook>/scripts/capture-refs.mjs design/references https://site-a.com https://site-b.com
+# Same category
+habitica https://habitica.com
+streaks https://streaksapp.com
+# Craft anchors
+linear https://linear.app
 ```
 
-or a list file with one `slug url` per line:
+Then:
 
 ```
 node <ui-playbook>/scripts/capture-refs.mjs design/references --list design/references/sites.txt
+node <ui-playbook>/scripts/gallery.mjs design/references
 ```
 
-You get per site: `desktop.jpg` (full page), `mobile.jpg`, `desktop-NN.jpg` (one screen each, as a visitor scrolls) and `tokens.json` (computed fonts, sizes, weights, tracking, colours, radii, shadows of headings, body, buttons, inputs, cards, nav, footer).
+Per site you get `desktop.jpg` (full page), `mobile.jpg`, `desktop-NN.jpg` (one screen each, as a visitor scrolls) and `tokens.json` (computed fonts, sizes, weights, tracking, colours, radii and shadows of headings, body, buttons, inputs, cards, nav and footer). The gallery is `design/references/index.html`: the user opens it, presses Keep on what they like and pastes back the copied list. Save it as `design/references/PICKS.md`.
 
-Read the `desktop-NN.jpg` screens one by one; a full-page image is too small to judge type and spacing. Add `design/references/**/*.jpg` to `.gitignore`.
+For app screens behind a login, save screenshots by hand into `design/references/<app>/NN-what-it-shows.jpg` and write one line per screen on what it shows and which pattern it is (composer, settings panel, onboarding, empty state, sign-in...). The library's `heyreel/app-references/` is the model: 59 screens, each with a note and a pattern tag, and a picker page that filters by pattern.
+
+Read the `desktop-NN.jpg` screens one by one; a full-page image is too small to judge type and spacing. Add `design/references/**/*.jpg` and `**/*.png` to `.gitignore`.
 
 ## 3. Write ANALYSIS.md
 

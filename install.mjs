@@ -29,7 +29,7 @@ const targets = picked.length ? picked : agents.filter((a) => existsSync(a.home)
 
 const skills = readdirSync(join(KIT, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 const rulesText = readFileSync(join(KIT, 'global', 'RULES.md'), 'utf8').trim();
-const blockFor = (a) => `${START}\n${rulesText.replaceAll('{{SKILLS}}', a.skills.replace(/\\/g, '/'))}\n${END}`;
+const blockFor = (a) => `${START}\n${rulesText.replaceAll('{{SKILLS}}', a.skills.replace(/\\/g, '/')).replaceAll('{{KIT}}', KIT.replace(/\\/g, '/'))}\n${END}`;
 const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
 const backupRoot = join(HOME, '.ui-taste-kit-backup', stamp);
 const log = (s) => console.log((dry ? '[dry run] ' : '') + s);
@@ -63,6 +63,7 @@ for (const a of targets) {
       mkdirSync(a.skills, { recursive: true });
       cpSync(join(KIT, 'skills', s), dest, { recursive: true });
       writeFileSync(join(dest, '.ui-taste-kit'), 'Installed by ui-taste-kit. Reinstalling replaces this folder without a backup.\n');
+      if (s === 'ui-playbook') writeFileSync(join(dest, 'KIT_PATH'), KIT.replace(/\\/g, '/') + '\n');
     }
   }
   if (!dry && !uninstall && process.platform !== 'win32') {

@@ -3,7 +3,9 @@
 // slices you can read one at a time, and the computed styles of headings, body, buttons, cards and nav.
 //
 //   node capture-refs.mjs <out-dir> <url> [<url> ...]
-//   node capture-refs.mjs <out-dir> --list refs.txt        (one URL per line, optional "slug url")
+//   node capture-refs.mjs <out-dir> --list sites.txt       (one URL per line, optional "slug url";
+//                                                          a "# Group name" line puts the sites below it
+//                                                          in their own folder, which the gallery filters by)
 //
 // Output per site: <out-dir>/<slug>/desktop.jpg, mobile.jpg, desktop-NN.jpg slices, tokens.json
 // and <out-dir>/capture-log.txt. Screenshots are third-party material: keep them local (gitignore them)
@@ -37,13 +39,19 @@ if (args.length < 2) {
 const outDir = resolve(args.shift());
 let entries = [];
 if (args[0] === '--list') {
-  entries = readFileSync(args[1], 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
-    .map((l) => { const p = l.split(/\s+/); return p.length > 1 ? [p[0], p[1]] : [null, p[0]]; });
+  let group = '';
+  for (const raw of readFileSync(args[1], 'utf8').split(/\r?\n/)) {
+    const l = raw.trim();
+    if (!l) continue;
+    if (l.startsWith('#')) { group = l.replace(/^#+/, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); continue; }
+    const p = l.split(/\s+/);
+    entries.push(p.length > 1 && !/^https?:/.test(p[0]) ? [p[0], p[1], group] : [null, p[0], group]);
+  }
 } else {
-  entries = args.map((u) => [null, u]);
+  entries = args.map((u) => [null, u, '']);
 }
 const slugOf = (url) => new URL(url).hostname.replace(/^www\./, '').replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '');
-const sites = entries.map(([slug, url]) => [slug || slugOf(url), url]);
+const sites = entries.map(([slug, url, group]) => [(group ? group + '/' : '') + (slug || slugOf(url)), url]);
 
 // Scroll through so lazy images and scroll-triggered sections render before the capture.
 async function settle(page) {
